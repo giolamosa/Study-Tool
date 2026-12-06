@@ -34,11 +34,11 @@
       },
     };
   </script>
-
-  <!-- Document Parsing Libraries: PDF.js, Mammoth.js (DOCX), JSZip (DOCX Embedded Media) -->
+  <!-- Document Parsing Libraries: PDF.js, Mammoth.js (DOCX), JSZip (PPTX/DOCX/ODT/EPUB), SheetJS (XLSX/CSV) -->
   <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/mammoth/1.13.0/mammoth.browser.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+  <script src="https://cdn.sheetjs.com/xlsx-latest/package/dist/xlsx.full.min.js" onerror="var s=document.createElement('script');s.src='https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js';document.head.appendChild(s);"></script>
 
   <style>
     body {
@@ -408,7 +408,7 @@
                   <svg class="w-4 h-4 text-accentLight" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12" /></svg>
                   Upload Documents & Scan Images
                 </h3>
-                <p class="text-xs text-gray-400">PDF, Word (.docx), Images (PNG/JPG/WEBP), or TXT/MD. Multiple files supported.</p>
+                <p class="text-xs text-gray-400">PowerPoint, PDF, Word, Excel/CSV, EPUB, OpenDocument, RTF, HTML, Text & Images.</p>
               </div>
               <div class="flex items-center gap-3">
                 <label class="inline-flex items-center gap-2 cursor-pointer select-none">
@@ -424,14 +424,25 @@
 
             <!-- Drag & Drop Zone -->
             <div id="dropZone" class="relative border-2 border-dashed border-borderDark hover:border-accent/60 bg-obsidian/60 rounded-2xl p-5 text-center transition cursor-pointer group">
-              <input id="fileInput" type="file" multiple accept=".pdf,.docx,.png,.jpg,.jpeg,.webp,.txt,.md" class="absolute inset-0 w-full h-full opacity-0 cursor-pointer" />
-              <div class="flex flex-col sm:flex-row items-center justify-center gap-3 pointer-events-none">
-                <div class="w-10 h-10 rounded-xl bg-accent/15 text-accentLight flex items-center justify-center group-hover:scale-105 transition">
-                  <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 13h6m-3-3v6m5 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" /></svg>
+              <input id="fileInput" type="file" multiple accept=".pptx,.odp,.pdf,.docx,.odt,.rtf,.epub,.xlsx,.xls,.ods,.csv,.tsv,.txt,.md,.markdown,.html,.htm,.json,.xml,.png,.jpg,.jpeg,.webp,.gif,.bmp" class="absolute inset-0 w-full h-full opacity-0 cursor-pointer" />
+              <div class="flex flex-col items-center justify-center gap-3 pointer-events-none">
+                <div class="flex flex-col sm:flex-row items-center justify-center gap-3">
+                  <div class="w-10 h-10 rounded-xl bg-accent/15 text-accentLight flex items-center justify-center group-hover:scale-105 transition">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 13h6m-3-3v6m5 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" /></svg>
+                  </div>
+                  <div class="text-center sm:text-left">
+                    <p class="text-sm font-semibold text-white">Drop files here or <span class="text-accentLight underline">browse</span></p>
+                    <p class="text-xs text-gray-400">Extracts text, slides, speaker notes & tables + pulls embedded images for AI Vision OCR</p>
+                  </div>
                 </div>
-                <div class="text-center sm:text-left">
-                  <p class="text-sm font-semibold text-white">Drop files here or <span class="text-accentLight underline">browse</span></p>
-                  <p class="text-xs text-gray-400">Extracts text from PDF & DOCX + pulls embedded images & scanned pages for AI Vision OCR</p>
+                <div class="flex flex-wrap items-center justify-center gap-1.5 pt-1">
+                  <span class="text-[10px] font-semibold px-2 py-0.5 rounded-md bg-orange-500/15 text-orange-300 border border-orange-500/30">PPTX / ODP</span>
+                  <span class="text-[10px] font-semibold px-2 py-0.5 rounded-md bg-red-500/15 text-red-300 border border-red-500/30">PDF</span>
+                  <span class="text-[10px] font-semibold px-2 py-0.5 rounded-md bg-blue-500/15 text-blue-300 border border-blue-500/30">DOCX / ODT / RTF</span>
+                  <span class="text-[10px] font-semibold px-2 py-0.5 rounded-md bg-emerald-500/15 text-emerald-300 border border-emerald-500/30">XLSX / CSV / ODS</span>
+                  <span class="text-[10px] font-semibold px-2 py-0.5 rounded-md bg-amber-500/15 text-amber-300 border border-amber-500/30">EPUB</span>
+                  <span class="text-[10px] font-semibold px-2 py-0.5 rounded-md bg-purple-500/15 text-purple-300 border border-purple-500/30">TXT / MD / HTML</span>
+                  <span class="text-[10px] font-semibold px-2 py-0.5 rounded-md bg-pink-500/15 text-pink-300 border border-pink-500/30">IMAGES (OCR)</span>
                 </div>
               </div>
             </div>
@@ -559,7 +570,7 @@
               <button class="cmd-chip shrink-0 text-[11px] px-3 py-1.5 rounded-full bg-charcoal hover:bg-accent/20 border border-borderDark hover:border-accent/40 text-gray-300 hover:text-white transition">Generate 50-Item Quiz</button>
               <button class="cmd-chip shrink-0 text-[11px] px-3 py-1.5 rounded-full bg-charcoal hover:bg-accent/20 border border-borderDark hover:border-accent/40 text-gray-300 hover:text-white transition">Create 50 Flashcards</button>
               <button class="cmd-chip shrink-0 text-[11px] px-3 py-1.5 rounded-full bg-charcoal hover:bg-accent/20 border border-borderDark hover:border-accent/40 text-gray-300 hover:text-white transition">Full-Text Bolded Reviewer</button>
-              <button class="cmd-chip shrink-0 text-[11px] px-3 py-1.5 rounded-full bg-charcoal hover:bg-accent/20 border border-borderDark hover:border-accent/40 text-gray-300 hover:text-white transition">Explain Diagrams/Images</button>
+              <button class="cmd-chip shrink-0 text-[11px] px-3 py-1.5 rounded-full bg-charcoal hover:bg-accent/20 border border-borderDark hover:border-accent/40 text-gray-300 hover:text-white transition">Explain Slides & Diagrams</button>
               <button class="cmd-chip shrink-0 text-[11px] px-3 py-1.5 rounded-full bg-charcoal hover:bg-accent/20 border border-borderDark hover:border-accent/40 text-gray-300 hover:text-white transition">Situational / Case Analysis</button>
             </div>
 
@@ -842,9 +853,9 @@
               <label class="block text-[11px] font-semibold text-gray-400 mb-1">Model</label>
               <select id="geminiModelSelect" class="w-full rounded-xl bg-charcoal border border-borderDark focus:border-accent px-3 py-2 text-xs text-white outline-none">
                 <option value="gemini-3.8-flash">gemini-3.8-flash (Default)</option>
-                <option value="gemini-4-hydrogen">gemini-4-hydrogen</option>
+                <option value="gemini-3.5-flash-lite">gemini-3.5-flash-lite (Fast / Saves Quota)</option>
                 <option value="gemini-3.6-flash">gemini-3.6-flash</option>
-                <option value="gemini-3.5-flash-lite">gemini-3.5-flash-lite</option>
+                <option value="gemini-4-hydrogen">gemini-4-hydrogen</option>
                 <option value="gemini-3.1-flash-lite">gemini-3.1-flash-lite</option>
                 <option value="custom">Custom Model ID...</option>
               </select>
@@ -872,7 +883,9 @@
             <div>
               <label class="block text-[11px] font-semibold text-gray-400 mb-1">Model</label>
               <select id="openrouterModelSelect" class="w-full rounded-xl bg-charcoal border border-borderDark focus:border-accent px-3 py-2 text-xs text-white outline-none">
-                <option value="openrouter/free">openrouter/free (Free Models Router)</option>
+                <option value="openrouter/free">openrouter/free (Default Router)</option>
+                <option value="nvidia/nemotron-3.5-super-vl:free">nvidia/nemotron-3.5-super-vl:free (Vision)</option>
+                <option value="google/gemma-3-27b-it:free">google/gemma-3-27b-it:free</option>
                 <option value="custom">Custom Model ID...</option>
               </select>
               <input id="openrouterCustomModelInput" type="text" placeholder="e.g., nvidia/nemotron-3.5-super-vl:free" class="hidden mt-1.5 w-full rounded-xl bg-charcoal border border-borderDark focus:border-accent px-3 py-1.5 text-xs text-white outline-none font-mono" />
@@ -1016,7 +1029,7 @@
 
       // Runtime Multimodal Image Store (kept in memory to avoid localStorage 5MB quota overflow)
       let extractedImages = [];
-      let uploadedFileNames = [];
+      let uploadedFiles = []; // [{ id, name, ext, badge, meta, textSegment }]
 
       // Quiz State (supports up to 50 questions + random access via Navigator Grid)
       let quizQuestions = [];
@@ -1362,7 +1375,7 @@ The Encoding Specificity Principle states that retrieval is most effective when 
 
       /**
        * Unified request dispatcher for Gemini, OpenRouter, and Groq (direct or via Cloudflare Worker proxy).
-       * options: { systemPrompt, messages: [{role, text, images: [{mimeType, base64}]}], expectJson, jsonSchema, isVision, maxTokens }
+       * options: { systemPrompt, messages: [{role, text, images: [{mimeType, base64}]}], expectJson, jsonSchema, isVision, maxTokens, isTest }
        */
       async function callSingleProvider(provider, options, overrideConfig = null) {
         const cfg = overrideConfig || appConfig;
@@ -1450,16 +1463,29 @@ The Encoding Specificity Principle states that retrieval is most effective when 
             messages: oaiMessages,
             max_tokens: options.maxTokens || (provider === "groq" ? 4096 : 16384)
           };
+          if (provider === "groq" && options.isTest && /^openai\/gpt-oss-/i.test(model)) {
+            body.reasoning_effort = "low";
+          }
           if (options.expectJson) {
             body.response_format = { type: "json_object" };
           }
         }
 
-        const response = await fetch(url, {
-          method: "POST",
-          headers,
-          body: JSON.stringify(body)
-        });
+        // Execute request (with 1 automatic 1.5s retry on Gemini 503 transient high demand)
+        let response = null;
+        const maxAttempts = provider === "gemini" ? 2 : 1;
+        for (let attempt = 1; attempt <= maxAttempts; attempt++) {
+          response = await fetch(url, {
+            method: "POST",
+            headers,
+            body: JSON.stringify(body)
+          });
+          if (provider === "gemini" && response.status === 503 && attempt < maxAttempts) {
+            await new Promise(r => setTimeout(r, 1500));
+            continue;
+          }
+          break;
+        }
 
         if (!response.ok) {
           let detail = "";
@@ -1479,7 +1505,11 @@ The Encoding Specificity Principle states that retrieval is most effective when 
         if (provider === "gemini") {
           text = data?.candidates?.[0]?.content?.parts?.[0]?.text || "";
         } else {
-          text = data?.choices?.[0]?.message?.content || "";
+          const msg = data?.choices?.[0]?.message || {};
+          text = msg.content || "";
+          if (!text && options.isTest && (msg.reasoning || msg.reasoning_content)) {
+            text = "Connected — reasoning model active";
+          }
         }
 
         if (!text) throw new Error(`${PROVIDER_LABELS[provider]} returned an empty response.`);
@@ -1578,7 +1608,7 @@ The Encoding Specificity Principle states that retrieval is most effective when 
           "gemini-3.8-flash", "gemini-4-hydrogen", "gemini-3.6-flash", "gemini-3.5-flash-lite", "gemini-3.1-flash-lite"
         ]);
         setSelectWithCustom("openrouterModelSelect", "openrouterCustomModelInput", appConfig.models.openrouter, [
-          "openrouter/free"
+          "openrouter/free", "nvidia/nemotron-3.5-super-vl:free", "google/gemma-3-27b-it:free"
         ]);
         setSelectWithCustom("groqModelSelect", "groqCustomModelInput", appConfig.models.groq, [
           "openai/gpt-oss-120b", "openai/gpt-oss-20b"
@@ -1663,10 +1693,11 @@ The Encoding Specificity Principle states that retrieval is most effective when 
           try {
             const res = await callSingleProvider(p, {
               messages: [{ role: "user", text: "Reply with exactly: OK" }],
-              maxTokens: 20
+              maxTokens: 256,
+              isTest: true
             }, tempCfg);
             box.className = "text-[11px] rounded-lg p-2.5 border bg-emerald-500/10 border-emerald-500/30 text-emerald-300";
-            box.textContent = `✓ Connected to ${res.model}! Reply: "${res.text.trim().slice(0, 40)}"`;
+            box.textContent = `✓ Connected to ${res.model}! Reply: "${res.text.trim().slice(0, 50)}"`;
           } catch (err) {
             box.className = "text-[11px] rounded-lg p-2.5 border bg-crimson/10 border-crimson/30 text-red-300";
             box.textContent = `✕ Failed: ${err.message}`;
@@ -1678,7 +1709,7 @@ The Encoding Specificity Principle states that retrieval is most effective when 
       });
 
       // =========================================================================
-      // 5. DOCUMENT PROCESSING (PDF.JS, MAMMOTH.JS + JSZIP, IMAGES, TXT/MD)
+      // 5. UNIVERSAL DOCUMENT PROCESSING (PPTX, PDF, DOCX, XLSX/CSV, ODT/ODP, EPUB, RTF, HTML, IMAGES, TXT)
       // =========================================================================
       function setDocProcessing(active, text = "Processing document...") {
         if (active) {
@@ -1703,20 +1734,54 @@ The Encoding Specificity Principle states that retrieval is most effective when 
         if (set) set.sourceNotes = text;
       }
 
+      function getFileBadgeStyle(ext) {
+        if (["pptx", "odp"].includes(ext)) return "bg-orange-500/20 text-orange-300 border-orange-500/40";
+        if (ext === "pdf") return "bg-red-500/20 text-red-300 border-red-500/40";
+        if (["docx", "odt", "rtf"].includes(ext)) return "bg-blue-500/20 text-blue-300 border-blue-500/40";
+        if (["xlsx", "xls", "ods", "csv", "tsv"].includes(ext)) return "bg-emerald-500/20 text-emerald-300 border-emerald-500/40";
+        if (ext === "epub") return "bg-amber-500/20 text-amber-300 border-amber-500/40";
+        if (["png", "jpg", "jpeg", "webp", "gif", "bmp"].includes(ext)) return "bg-pink-500/20 text-pink-300 border-pink-500/40";
+        return "bg-purple-500/20 text-purple-300 border-purple-500/40";
+      }
+
       function renderUploadedFilesBar() {
         const bar = el("uploadedFilesBar");
-        if (uploadedFileNames.length === 0) {
+        if (uploadedFiles.length === 0) {
           bar.classList.add("hidden");
           bar.innerHTML = "";
           return;
         }
         bar.classList.remove("hidden");
-        bar.innerHTML = uploadedFileNames.map(name => `
-          <span class="inline-flex items-center gap-1.5 text-[11px] px-2.5 py-1 rounded-lg bg-obsidian border border-borderDark text-gray-300">
-            <svg class="w-3.5 h-3.5 text-accentLight" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M7 21h10a2 2 0 002-2V9.414a1 1 0 00-.293-.707l-5.414-5.414A1 1 0 0012.586 3H7a2 2 0 00-2 2v14a2 2 0 002 2z" /></svg>
-            ${escapeHtml(name)}
-          </span>
-        `).join("");
+        bar.innerHTML = "";
+        uploadedFiles.forEach((f) => {
+          const pill = document.createElement("div");
+          pill.className = "inline-flex items-center gap-2 text-[11px] pl-2 pr-1.5 py-1 rounded-xl bg-obsidian border border-borderDark text-gray-200 max-w-full";
+          pill.innerHTML = `
+            <span class="text-[9px] font-bold uppercase px-1.5 py-0.5 rounded-md border ${getFileBadgeStyle(f.ext)}">${escapeHtml(f.badge)}</span>
+            <span class="truncate max-w-[160px] font-medium" title="${escapeHtml(f.name)}">${escapeHtml(f.name)}</span>
+            <span class="text-[10px] text-gray-400 shrink-0">${escapeHtml(f.meta)}</span>
+            <button class="remove-file-btn p-0.5 rounded-md text-gray-400 hover:text-red-300 hover:bg-crimson/20 transition" title="Remove file">✕</button>
+          `;
+          pill.querySelector(".remove-file-btn").addEventListener("click", () => removeUploadedFile(f.id));
+          bar.appendChild(pill);
+        });
+      }
+
+      function removeUploadedFile(fileId) {
+        const target = uploadedFiles.find(f => f.id === fileId);
+        if (!target) return;
+        uploadedFiles = uploadedFiles.filter(f => f.id !== fileId);
+        extractedImages = extractedImages.filter(img => img.fileId !== fileId);
+
+        if (target.textSegment) {
+          const cur = el("docContextTextarea").value;
+          el("docContextTextarea").value = cur.replace(target.textSegment, "").replace(/\n{3,}/g, "\n\n").trim();
+        }
+        saveState();
+        renderUploadedFilesBar();
+        renderImageStrip();
+        updateContextStatsUI();
+        showToast(`Removed ${target.name}`);
       }
 
       function renderImageStrip() {
@@ -1769,28 +1834,78 @@ The Encoding Specificity Principle states that retrieval is most effective when 
 
         try {
           for (const file of files) {
-            const ext = file.name.split(".").pop().toLowerCase();
-            if (!uploadedFileNames.includes(file.name)) uploadedFileNames.push(file.name);
+            const ext = (file.name.split(".").pop() || "").toLowerCase();
+            const fileId = `file-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`;
+            let parsedText = "";
+            let parsedImages = [];
+            let meta = "";
+            let badge = ext.toUpperCase() || "FILE";
 
-            if (ext === "pdf") {
+            if (ext === "pptx") {
+              setDocProcessing(true, `Parsing PowerPoint: ${file.name}...`);
+              const res = await processPPTX(file, fileId);
+              parsedText = res.text;
+              parsedImages = res.images;
+              meta = `${res.slideCount} slides`;
+            } else if (ext === "pdf") {
               setDocProcessing(true, `Parsing PDF: ${file.name}...`);
-              const { text, images } = await processPDF(file);
-              if (text.trim()) appendedText += `\n\n=== PDF: ${file.name} ===\n${text.trim()}`;
-              newlyAddedImages.push(...images);
+              const res = await processPDF(file, fileId);
+              parsedText = res.text;
+              parsedImages = res.images;
+              meta = `${res.pageCount} pages`;
             } else if (ext === "docx") {
               setDocProcessing(true, `Parsing Word Doc: ${file.name}...`);
-              const { text, images } = await processDOCX(file);
-              if (text.trim()) appendedText += `\n\n=== DOCX: ${file.name} ===\n${text.trim()}`;
-              newlyAddedImages.push(...images);
-            } else if (["png", "jpg", "jpeg", "webp"].includes(ext)) {
+              const res = await processDOCX(file, fileId);
+              parsedText = res.text;
+              parsedImages = res.images;
+              meta = `${parsedText.length.toLocaleString()} chars`;
+            } else if (["xlsx", "xls", "ods", "csv", "tsv"].includes(ext)) {
+              setDocProcessing(true, `Parsing Spreadsheet: ${file.name}...`);
+              const res = await processSpreadsheet(file);
+              parsedText = res.text;
+              meta = `${res.sheetCount} sheet(s)`;
+            } else if (["odt", "odp"].includes(ext)) {
+              setDocProcessing(true, `Parsing OpenDocument: ${file.name}...`);
+              const res = await processOpenDocument(file, fileId);
+              parsedText = res.text;
+              parsedImages = res.images;
+              meta = `${parsedText.length.toLocaleString()} chars`;
+            } else if (ext === "epub") {
+              setDocProcessing(true, `Parsing EPUB E-Book: ${file.name}...`);
+              const res = await processEPUB(file, fileId);
+              parsedText = res.text;
+              parsedImages = res.images;
+              meta = `${res.chapterCount} ch`;
+            } else if (ext === "rtf") {
+              setDocProcessing(true, `Parsing RTF: ${file.name}...`);
+              parsedText = processRTF(await file.text());
+              meta = `${parsedText.length.toLocaleString()} chars`;
+            } else if (["html", "htm"].includes(ext)) {
+              setDocProcessing(true, `Parsing HTML: ${file.name}...`);
+              parsedText = processHTML(await file.text());
+              meta = `${parsedText.length.toLocaleString()} chars`;
+            } else if (["png", "jpg", "jpeg", "webp", "gif", "bmp"].includes(ext)) {
               setDocProcessing(true, `Loading Image: ${file.name}...`);
-              newlyAddedImages.push(await processStandaloneImage(file));
-            } else if (["txt", "md"].includes(ext)) {
-              const txt = await file.text();
-              if (txt.trim()) appendedText += `\n\n=== FILE: ${file.name} ===\n${txt.trim()}`;
+              const imgObj = await processStandaloneImage(file, fileId);
+              parsedImages = [imgObj];
+              badge = "IMG";
+              meta = "OCR ready";
+            } else if (["txt", "md", "markdown", "json", "xml"].includes(ext)) {
+              parsedText = await file.text();
+              meta = `${parsedText.length.toLocaleString()} chars`;
             } else {
               showToast(`Unsupported file skipped: ${file.name}`, "error");
+              continue;
             }
+
+            let textSegment = "";
+            if (parsedText && parsedText.trim()) {
+              textSegment = `\n\n=== ${badge}: ${file.name} ===\n${parsedText.trim()}`;
+              appendedText += textSegment;
+            }
+
+            uploadedFiles.push({ id: fileId, name: file.name, ext, badge, meta, textSegment });
+            newlyAddedImages.push(...parsedImages);
           }
 
           if (!getActiveSet()) {
@@ -1825,7 +1940,273 @@ The Encoding Specificity Principle states that retrieval is most effective when 
         }
       }
 
-      async function processPDF(file) {
+      // ---- PPTX Parser (Slides + Tables + Speaker Notes + Embedded Media) ----
+      async function processPPTX(file, fileId) {
+        if (!window.JSZip) throw new Error("JSZip library not loaded.");
+        const zip = await JSZip.loadAsync(await file.arrayBuffer());
+        const parser = new DOMParser();
+
+        const slidePaths = Object.keys(zip.files)
+          .filter(p => /^ppt\/slides\/slide(\d+)\.xml$/i.test(p))
+          .sort((a, b) => parseInt(a.match(/slide(\d+)\.xml/i)[1], 10) - parseInt(b.match(/slide(\d+)\.xml/i)[1], 10));
+
+        let fullText = "";
+        for (const sp of slidePaths) {
+          const slideNum = parseInt(sp.match(/slide(\d+)\.xml/i)[1], 10);
+          const xmlStr = await zip.files[sp].async("string");
+          const doc = parser.parseFromString(xmlStr, "application/xml");
+
+          const lines = [];
+          // Extract tables cleanly first
+          const tables = doc.getElementsByTagNameNS("*", "tbl");
+          const tableParagraphs = new Set();
+          for (const tbl of tables) {
+            const rows = tbl.getElementsByTagNameNS("*", "tr");
+            for (const tr of rows) {
+              const cells = tr.getElementsByTagNameNS("*", "tc");
+              const rowVals = [];
+              for (const tc of cells) {
+                const ps = tc.getElementsByTagNameNS("*", "p");
+                const cellParts = [];
+                for (const p of ps) {
+                  tableParagraphs.add(p);
+                  const ts = p.getElementsByTagNameNS("*", "t");
+                  let pt = "";
+                  for (const t of ts) pt += t.textContent;
+                  if (pt.trim()) cellParts.push(pt.trim());
+                }
+                rowVals.push(cellParts.join(" "));
+              }
+              if (rowVals.some(v => v)) lines.push(`| ${rowVals.join(" | ")} |`);
+            }
+          }
+
+          // Extract non-table paragraphs
+          const paragraphs = doc.getElementsByTagNameNS("*", "p");
+          for (const p of paragraphs) {
+            if (tableParagraphs.has(p)) continue;
+            const ts = p.getElementsByTagNameNS("*", "t");
+            let pt = "";
+            for (const t of ts) pt += t.textContent;
+            if (pt.trim()) lines.push(pt.trim());
+          }
+
+          // Extract matching Speaker Notes if present
+          let notesText = "";
+          const notePath = `ppt/notesSlides/notesSlide${slideNum}.xml`;
+          if (zip.files[notePath]) {
+            const noteXml = await zip.files[notePath].async("string");
+            const noteDoc = parser.parseFromString(noteXml, "application/xml");
+            const nps = noteDoc.getElementsByTagNameNS("*", "p");
+            const nLines = [];
+            for (const p of nps) {
+              const ts = p.getElementsByTagNameNS("*", "t");
+              let pt = "";
+              for (const t of ts) pt += t.textContent;
+              if (pt.trim() && pt.trim() !== String(slideNum)) nLines.push(pt.trim());
+            }
+            if (nLines.length) notesText = `\n[Speaker Notes]: ${nLines.join(" ")}`;
+          }
+
+          if (lines.length || notesText) {
+            fullText += `\n--- Slide ${slideNum} ---\n${lines.join("\n")}${notesText}\n`;
+          }
+        }
+
+        // Extract embedded images from ppt/media/*
+        const images = [];
+        const mediaPaths = Object.keys(zip.files)
+          .filter(p => p.startsWith("ppt/media/") && /\.(png|jpe?g|webp|gif|bmp)$/i.test(p))
+          .slice(0, 30);
+
+        let idx = 1;
+        for (const mp of mediaPaths) {
+          const ext = mp.split(".").pop().toLowerCase();
+          const mimeType = ext === "png" ? "image/png" : ext === "webp" ? "image/webp" : ext === "gif" ? "image/gif" : "image/jpeg";
+          const base64 = await zip.files[mp].async("base64");
+          images.push({
+            id: `pptx-${Date.now()}-${idx}`,
+            fileId,
+            label: `${file.name.slice(0, 14)} (Media #${idx})`,
+            mimeType,
+            base64,
+            dataUrl: `data:${mimeType};base64,${base64}`,
+            selected: true,
+            isScannedHint: true,
+            ocrDone: false
+          });
+          idx++;
+        }
+
+        return { text: fullText, images, slideCount: slidePaths.length };
+      }
+
+      // ---- Excel / Spreadsheet Parser (XLSX, XLS, ODS, CSV, TSV) ----
+      async function processSpreadsheet(file) {
+        if (!window.XLSX) throw new Error("SheetJS (XLSX) library is still loading. Try again in a moment.");
+        const wb = XLSX.read(await file.arrayBuffer(), { type: "array" });
+        let fullText = "";
+        wb.SheetNames.forEach((sheetName) => {
+          const ws = wb.Sheets[sheetName];
+          const rows = XLSX.utils.sheet_to_json(ws, { header: 1, defval: "" });
+          const nonEmpty = rows.filter(r => r.some(c => String(c).trim() !== ""));
+          if (nonEmpty.length === 0) return;
+
+          fullText += `\n--- Sheet: ${sheetName} ---\n`;
+          const maxCols = Math.max(...nonEmpty.map(r => r.length));
+          nonEmpty.forEach((row, rIdx) => {
+            const cells = [];
+            for (let c = 0; c < maxCols; c++) {
+              cells.push(String(row[c] ?? "").replace(/\|/g, "\\|").replace(/\r?\n/g, " ").trim());
+            }
+            fullText += `| ${cells.join(" | ")} |\n`;
+            if (rIdx === 0) {
+              fullText += `| ${cells.map(() => "---").join(" | ")} |\n`;
+            }
+          });
+        });
+        return { text: fullText, sheetCount: wb.SheetNames.length };
+      }
+
+      // ---- OpenDocument Parser (ODT / ODP) ----
+      async function processOpenDocument(file, fileId) {
+        if (!window.JSZip) throw new Error("JSZip library not loaded.");
+        const zip = await JSZip.loadAsync(await file.arrayBuffer());
+        let fullText = "";
+        if (zip.files["content.xml"]) {
+          const xmlStr = await zip.files["content.xml"].async("string");
+          const doc = new DOMParser().parseFromString(xmlStr, "application/xml");
+          const lines = [];
+          const nodes = doc.querySelectorAll("*");
+          nodes.forEach(node => {
+            const ln = node.localName;
+            if (ln === "h" || ln === "p") {
+              const txt = (node.textContent || "").replace(/\s+/g, " ").trim();
+              if (txt) lines.push(ln === "h" ? `\n## ${txt}` : txt);
+            }
+          });
+          fullText = lines.join("\n");
+        }
+
+        const images = [];
+        const picPaths = Object.keys(zip.files)
+          .filter(p => p.startsWith("Pictures/") && /\.(png|jpe?g|webp|gif|bmp)$/i.test(p))
+          .slice(0, 20);
+        let idx = 1;
+        for (const pp of picPaths) {
+          const ext = pp.split(".").pop().toLowerCase();
+          const mimeType = ext === "png" ? "image/png" : ext === "webp" ? "image/webp" : "image/jpeg";
+          const base64 = await zip.files[pp].async("base64");
+          images.push({
+            id: `odf-${Date.now()}-${idx}`,
+            fileId,
+            label: `${file.name.slice(0, 14)} (Pic #${idx})`,
+            mimeType,
+            base64,
+            dataUrl: `data:${mimeType};base64,${base64}`,
+            selected: true,
+            isScannedHint: true,
+            ocrDone: false
+          });
+          idx++;
+        }
+        return { text: fullText, images };
+      }
+
+      // ---- EPUB E-Book Parser ----
+      async function processEPUB(file, fileId) {
+        if (!window.JSZip) throw new Error("JSZip library not loaded.");
+        const zip = await JSZip.loadAsync(await file.arrayBuffer());
+        const parser = new DOMParser();
+
+        let contentPaths = [];
+        const opfPath = Object.keys(zip.files).find(p => /\.opf$/i.test(p));
+        if (opfPath) {
+          const opfBase = opfPath.includes("/") ? opfPath.slice(0, opfPath.lastIndexOf("/") + 1) : "";
+          const opfDoc = parser.parseFromString(await zip.files[opfPath].async("string"), "application/xml");
+          const manifest = {};
+          opfDoc.querySelectorAll("item").forEach(it => {
+            const id = it.getAttribute("id");
+            const href = it.getAttribute("href");
+            if (id && href) manifest[id] = opfBase + decodeURIComponent(href);
+          });
+          opfDoc.querySelectorAll("itemref").forEach(ref => {
+            const p = manifest[ref.getAttribute("idref")];
+            if (p && zip.files[p]) contentPaths.push(p);
+          });
+        }
+
+        if (contentPaths.length === 0) {
+          contentPaths = Object.keys(zip.files)
+            .filter(p => /\.(xhtml|html|htm)$/i.test(p) && !/toc|nav/i.test(p))
+            .sort();
+        }
+
+        let fullText = "";
+        let chapterCount = 0;
+        for (const cp of contentPaths) {
+          const raw = await zip.files[cp].async("string");
+          const cleaned = processHTML(raw);
+          if (cleaned.trim()) {
+            chapterCount++;
+            fullText += `\n--- Section ${chapterCount} ---\n${cleaned.trim()}\n`;
+          }
+        }
+
+        const images = [];
+        const imgPaths = Object.keys(zip.files)
+          .filter(p => /\.(png|jpe?g|webp|gif)$/i.test(p))
+          .slice(0, 20);
+        let idx = 1;
+        for (const ip of imgPaths) {
+          const ext = ip.split(".").pop().toLowerCase();
+          const mimeType = ext === "png" ? "image/png" : ext === "webp" ? "image/webp" : "image/jpeg";
+          const base64 = await zip.files[ip].async("base64");
+          images.push({
+            id: `epub-${Date.now()}-${idx}`,
+            fileId,
+            label: `${file.name.slice(0, 12)} (Img #${idx})`,
+            mimeType,
+            base64,
+            dataUrl: `data:${mimeType};base64,${base64}`,
+            selected: false,
+            isScannedHint: false,
+            ocrDone: false
+          });
+          idx++;
+        }
+
+        return { text: fullText, images, chapterCount };
+      }
+
+      // ---- RTF Parser ----
+      function processRTF(rtf) {
+        if (!rtf) return "";
+        let text = rtf
+          .replace(/\{\\\*?[^{}]*?(?:fonttbl|colortbl|stylesheet|info|pict|object|header|footer)[^{}]*?\}/gi, "")
+          .replace(/\\par[d]?/gi, "\n")
+          .replace(/\\line/gi, "\n")
+          .replace(/\\tab/gi, "\t")
+          .replace(/\\'([0-9a-fA-F]{2})/g, (_, hex) => String.fromCharCode(parseInt(hex, 16)))
+          .replace(/\\u(-?\d+)\??/g, (_, code) => {
+            const n = parseInt(code, 10);
+            return String.fromCharCode(n < 0 ? n + 65536 : n);
+          })
+          .replace(/\\[a-z]+-?\d*\s?/gi, "")
+          .replace(/[{}]/g, "")
+          .replace(/\r\n/g, "\n")
+          .replace(/\n{3,}/g, "\n\n");
+        return text.trim();
+      }
+
+      // ---- HTML Parser ----
+      function processHTML(htmlStr) {
+        const doc = new DOMParser().parseFromString(htmlStr, "text/html");
+        doc.querySelectorAll("script, style, noscript, svg").forEach(n => n.remove());
+        return (doc.body?.textContent || "").replace(/[ \t]+/g, " ").replace(/\n{3,}/g, "\n\n").trim();
+      }
+
+      async function processPDF(file, fileId) {
         const arrayBuffer = await file.arrayBuffer();
         const pdf = await pdfjsLib.getDocument({ data: arrayBuffer }).promise;
         let fullText = "";
@@ -1849,6 +2230,7 @@ The Encoding Specificity Principle states that retrieval is most effective when 
             const looksScanned = pageText.length < 60;
             images.push({
               id: `pdf-${Date.now()}-${p}`,
+              fileId,
               label: `${file.name.slice(0, 12)} p.${p}`,
               mimeType: "image/jpeg",
               base64: dataUrl.split(",")[1],
@@ -1859,10 +2241,10 @@ The Encoding Specificity Principle states that retrieval is most effective when 
             });
           }
         }
-        return { text: fullText, images };
+        return { text: fullText, images, pageCount: pdf.numPages };
       }
 
-      async function processDOCX(file) {
+      async function processDOCX(file, fileId) {
         const arrayBuffer = await file.arrayBuffer();
         let text = "";
         const images = [];
@@ -1882,7 +2264,8 @@ The Encoding Specificity Principle states that retrieval is most effective when 
             const base64 = await zip.files[path].async("base64");
             images.push({
               id: `docx-${Date.now()}-${idx}`,
-              label: `DOCX img ${idx}`,
+              fileId,
+              label: `${file.name.slice(0, 12)} img ${idx}`,
               mimeType,
               base64,
               dataUrl: `data:${mimeType};base64,${base64}`,
@@ -1896,13 +2279,14 @@ The Encoding Specificity Principle states that retrieval is most effective when 
         return { text, images };
       }
 
-      function processStandaloneImage(file) {
+      function processStandaloneImage(file, fileId) {
         return new Promise((resolve, reject) => {
           const reader = new FileReader();
           reader.onload = () => {
             const dataUrl = reader.result;
             resolve({
               id: `img-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`,
+              fileId,
               label: file.name.slice(0, 16),
               mimeType: file.type || "image/jpeg",
               base64: dataUrl.split(",")[1],
@@ -2002,7 +2386,7 @@ The Encoding Specificity Principle states that retrieval is most effective when 
       el("clearDocContextBtn").addEventListener("click", () => {
         el("docContextTextarea").value = "";
         extractedImages = [];
-        uploadedFileNames = [];
+        uploadedFiles = [];
         renderUploadedFilesBar();
         renderImageStrip();
         saveState();
@@ -2455,7 +2839,7 @@ ${docText.slice(0, 26000)}`;
         activeSetId = id;
         const set = getActiveSet();
         extractedImages = [];
-        uploadedFileNames = [];
+        uploadedFiles = [];
         renderUploadedFilesBar();
         renderImageStrip();
 
