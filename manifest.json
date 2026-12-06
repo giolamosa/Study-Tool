@@ -1,0 +1,17 @@
+{
+  "name": "StudyPulse AI",
+  "short_name": "StudyPulse",
+  "start_url": "/Study_Tool/",
+  "scope": "/Study_Tool/",
+  "display": "standalone",
+  "background_color": "#09090f",
+  "theme_color": "#8b5cf6",
+  "icons": [
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
