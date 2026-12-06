@@ -1,9 +1,9 @@
 {
-  "id": "/Study_Tool/",
+  "id": "/Study-Tool/",
   "name": "StudyPulse AI",
   "short_name": "StudyPulse",
   "description": "AI-powered study dashboard with PDF/DOCX/PPTX parsing, image OCR, quizzes, 3D flashcards, and full-text reviewers.",
-  "start_url": "/Study_Tool/",
+  "start_url": "/Study-Tool/",
   "scope": "/Study_Tool/",
   "display": "standalone",
   "orientation": "any",
