@@ -170,6 +170,16 @@
       font-weight: 600;
     }
   </style>
+  <link rel="manifest" href="manifest.json" />
+<meta name="theme-color" content="#09090f" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+<link rel="apple-touch-icon" href="icon-512.png" />
+<script>
+  if ('serviceWorker' in navigator) {
+    window.addEventListener('load', () => navigator.serviceWorker.register('sw.js'));
+  }
+</script>
 </head>
 <body class="min-h-screen flex flex-col md:flex-row bg-obsidian text-gray-100 selection:bg-accent/30 selection:text-white">
 
