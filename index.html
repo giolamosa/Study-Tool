@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>StudyPulse AI — Document Study Workspace</title>
+  <title>StudyPulse AI — 3-Provider Document Study Workspace</title>
 
   <!-- Google Fonts: Inter -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -27,6 +27,7 @@
             borderDark: '#262638',
             accent: '#8b5cf6',
             accentLight: '#a855f7',
+            highlightPurple: '#d8b4fe',
             crimson: '#ef4444',
           },
         },
@@ -97,16 +98,36 @@
       animation: fadeIn 0.22s ease-out forwards;
     }
 
+    /* Full-Text Reviewer Key Terms & Active Recall Blur Mode */
+    .rev-key-term {
+      color: #d8b4fe;
+      font-weight: 700;
+      transition: filter 0.18s ease, background-color 0.18s ease;
+      border-radius: 0.25rem;
+      padding: 0 0.15rem;
+    }
+    .blur-active-recall .rev-key-term {
+      filter: blur(6px);
+      background-color: rgba(139, 92, 246, 0.22);
+      cursor: pointer;
+      user-select: none;
+    }
+    .blur-active-recall .rev-key-term:hover,
+    .blur-active-recall .rev-key-term.revealed {
+      filter: blur(0);
+      background-color: rgba(139, 92, 246, 0.12);
+    }
+
     /* Markdown Prose Styling inside AI Chat */
     .md-prose h1 { font-size: 1.15rem; font-weight: 700; color: #ffffff; margin: 0.75rem 0 0.4rem; }
     .md-prose h2 { font-size: 1.05rem; font-weight: 700; color: #e9d5ff; margin: 0.7rem 0 0.35rem; }
-    .md-prose h3 { font-size: 0.95rem; font-weight: 600; color: #c084fc; margin: 0.6rem 0 0.3rem; }
-    .md-prose p { margin: 0.45rem 0; line-height: 1.6; }
+    .md-prose h3 { font-size: 0.95rem; font-weight: 600; color: #d8b4fe; margin: 0.6rem 0 0.3rem; }
+    .md-prose p { margin: 0.45rem 0; line-height: 1.65; }
     .md-prose ul { list-style-type: disc; padding-left: 1.35rem; margin: 0.45rem 0; }
     .md-prose ol { list-style-type: decimal; padding-left: 1.35rem; margin: 0.45rem 0; }
-    .md-prose li { margin: 0.22rem 0; line-height: 1.55; }
-    .md-prose strong { color: #ffffff; font-weight: 600; }
-    .md-prose em { color: #d8b4fe; font-style: italic; }
+    .md-prose li { margin: 0.25rem 0; line-height: 1.6; }
+    .md-prose strong { color: #d8b4fe; font-weight: 700; }
+    .md-prose em { color: #c4b5fd; font-style: italic; }
     .md-prose hr { border-color: #262638; margin: 0.75rem 0; }
     .md-prose code {
       background: #09090f;
@@ -114,7 +135,7 @@
       padding: 0.1rem 0.35rem;
       border-radius: 0.375rem;
       font-size: 0.8em;
-      color: #c084fc;
+      color: #d8b4fe;
     }
     .md-prose pre {
       background: #09090f;
@@ -145,7 +166,7 @@
     }
     .md-prose th {
       background: #09090f;
-      color: #c084fc;
+      color: #d8b4fe;
       font-weight: 600;
     }
   </style>
@@ -171,7 +192,7 @@
     </div>
     <button id="mobileApiBtn" class="flex items-center gap-1.5 text-xs px-2.5 py-1.5 rounded-xl bg-obsidian border border-borderDark text-gray-300 hover:text-white">
       <span id="mobileApiDot" class="w-2 h-2 rounded-full bg-amber-400"></span>
-      <span>API</span>
+      <span id="mobileProviderLabel">Gemini</span>
     </button>
   </header>
 
@@ -191,7 +212,7 @@
         </div>
         <div>
           <h1 class="font-bold text-lg leading-tight tracking-tight">StudyPulse <span class="text-accentLight">AI</span></h1>
-          <p class="text-[11px] text-gray-400">Document & Vision Studio</p>
+          <p class="text-[11px] text-gray-400">3-Provider Study Studio</p>
         </div>
       </div>
       <button id="closeSidebarBtn" class="md:hidden p-1.5 rounded-lg text-gray-400 hover:text-white hover:bg-obsidian" aria-label="Close sidebar">
@@ -204,17 +225,41 @@
     <!-- Scrollable Sidebar Content -->
     <div class="flex-1 overflow-y-auto p-4 space-y-4">
 
-      <!-- API Key Status Button -->
-      <button id="sidebarApiBtn" class="w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl bg-obsidian/90 hover:bg-charcoalHover border border-borderDark transition text-left">
-        <div class="flex items-center gap-2.5 min-w-0">
-          <span id="sidebarApiDot" class="w-2.5 h-2.5 rounded-full bg-amber-400 shrink-0"></span>
-          <div class="min-w-0">
-            <div id="sidebarApiLabel" class="text-xs font-semibold text-white truncate">API Key Required</div>
-            <div id="sidebarModelLabel" class="text-[10px] text-gray-400 truncate">gemini-2.5-flash</div>
-          </div>
+      <!-- 1-Click 3-Provider Switcher Card -->
+      <div class="bg-obsidian/80 border border-borderDark rounded-2xl p-3.5 space-y-3">
+        <div class="flex items-center justify-between">
+          <span class="text-[11px] font-semibold uppercase tracking-wider text-gray-400">AI Provider</span>
+          <button id="sidebarApiBtn" class="text-[11px] font-semibold text-accentLight hover:text-white transition">API Settings</button>
         </div>
-        <span class="text-[11px] font-medium text-accentLight shrink-0">Configure</span>
-      </button>
+        <div class="grid grid-cols-3 gap-1.5" id="sidebarProviderSwitcher">
+          <button data-provider="gemini" class="provider-switch-btn flex flex-col items-center justify-center gap-1 py-2 px-1 rounded-xl border text-[11px] font-semibold transition">
+            <span class="flex items-center gap-1">
+              <span class="provider-dot-gemini w-1.5 h-1.5 rounded-full bg-gray-500"></span>
+              Gemini
+            </span>
+          </button>
+          <button data-provider="openrouter" class="provider-switch-btn flex flex-col items-center justify-center gap-1 py-2 px-1 rounded-xl border text-[11px] font-semibold transition">
+            <span class="flex items-center gap-1">
+              <span class="provider-dot-openrouter w-1.5 h-1.5 rounded-full bg-gray-500"></span>
+              OpenRouter
+            </span>
+          </button>
+          <button data-provider="groq" class="provider-switch-btn flex flex-col items-center justify-center gap-1 py-2 px-1 rounded-xl border text-[11px] font-semibold transition">
+            <span class="flex items-center gap-1">
+              <span class="provider-dot-groq w-1.5 h-1.5 rounded-full bg-gray-500"></span>
+              Groq
+            </span>
+          </button>
+        </div>
+        <div class="flex items-center justify-between pt-1 border-t border-borderDark/70">
+          <label class="inline-flex items-center gap-2 cursor-pointer select-none">
+            <input id="autoFallbackToggle" type="checkbox" class="sr-only peer" checked />
+            <div class="w-8 h-4 bg-charcoal border border-borderDark peer-checked:bg-accent rounded-full relative transition after:content-[''] after:absolute after:top-0.5 after:left-0.5 after:bg-white after:w-2.5 after:h-2.5 after:rounded-full after:transition-all peer-checked:after:translate-x-4"></div>
+            <span class="text-[11px] text-gray-300 font-medium">Auto-Fallback</span>
+          </label>
+          <span id="sidebarActiveModelBadge" class="text-[10px] text-gray-400 truncate max-w-[110px]" title="Active model">gemini-3.8-flash</span>
+        </div>
+      </div>
 
       <!-- Mastery Stats Card -->
       <div class="bg-obsidian/80 border border-borderDark rounded-2xl p-4 space-y-3">
@@ -296,9 +341,9 @@
 
     <!-- Top Navigation Header -->
     <div class="sticky top-0 z-20 bg-obsidian/90 backdrop-blur-md border-b border-borderDark px-4 sm:px-6 lg:px-8 pt-3.5 pb-3">
-      <div class="max-w-5xl mx-auto flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3">
-        <!-- Active Set Title -->
-        <div class="min-w-0 flex items-center justify-between gap-3">
+      <div class="max-w-5xl mx-auto flex flex-col gap-3">
+        <!-- Row 1: Active Set Title + Desktop 1-Click Provider Switcher -->
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
           <div class="min-w-0">
             <div class="flex items-center gap-2">
               <h2 id="activeSetTitle" class="text-base sm:text-lg font-bold text-white truncate">Human Memory & Cognitive Processing</h2>
@@ -306,14 +351,25 @@
             </div>
             <p id="activeSetSubtitle" class="text-xs text-gray-400 mt-0.5 truncate">Upload PDFs, Word docs, or images and tell the AI what to do.</p>
           </div>
-          <!-- Desktop API Settings Pill -->
-          <button id="headerApiBtn" class="hidden md:inline-flex lg:hidden items-center gap-1.5 text-xs px-3 py-1.5 rounded-xl bg-charcoal hover:bg-charcoalHover border border-borderDark text-gray-300 shrink-0">
-            <span id="headerApiDot" class="w-2 h-2 rounded-full bg-amber-400"></span>
-            API Settings
-          </button>
+
+          <!-- Top Header Quick Provider Switcher -->
+          <div class="hidden sm:flex items-center gap-1.5 bg-charcoal border border-borderDark rounded-xl p-1 shrink-0">
+            <button data-provider="gemini" class="header-provider-btn px-2.5 py-1 rounded-lg text-[11px] font-semibold transition flex items-center gap-1.5">
+              <span class="provider-dot-gemini w-1.5 h-1.5 rounded-full bg-gray-500"></span>Gemini
+            </button>
+            <button data-provider="openrouter" class="header-provider-btn px-2.5 py-1 rounded-lg text-[11px] font-semibold transition flex items-center gap-1.5">
+              <span class="provider-dot-openrouter w-1.5 h-1.5 rounded-full bg-gray-500"></span>OpenRouter
+            </button>
+            <button data-provider="groq" class="header-provider-btn px-2.5 py-1 rounded-lg text-[11px] font-semibold transition flex items-center gap-1.5">
+              <span class="provider-dot-groq w-1.5 h-1.5 rounded-full bg-gray-500"></span>Groq
+            </button>
+            <button id="headerApiBtn" class="px-2 py-1 rounded-lg text-[11px] text-gray-400 hover:text-white hover:bg-obsidian transition" title="Configure API Keys">
+              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z" /><path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" /></svg>
+            </button>
+          </div>
         </div>
 
-        <!-- Tabs -->
+        <!-- Row 2: Main Navigation Tabs -->
         <nav class="flex items-center gap-1.5 overflow-x-auto pb-0.5 no-scrollbar" role="tablist">
           <button data-tab="workspace" class="tab-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-medium whitespace-nowrap transition flex items-center gap-1.5 bg-accent text-white shadow-md shadow-accent/20">
             <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8 10h.01M12 10h.01M16 10h.01M9 16H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-5l-5 5v-5z" /></svg>
@@ -331,7 +387,7 @@
           </button>
           <button data-tab="reviewer" class="tab-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-medium whitespace-nowrap transition flex items-center gap-1.5 text-gray-400 hover:text-white hover:bg-charcoal">
             <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" /></svg>
-            Reviewer
+            Study Guide Reviewer
           </button>
         </nav>
       </div>
@@ -341,7 +397,7 @@
     <div class="flex-1 px-4 sm:px-6 lg:px-8 py-5">
       <div class="max-w-5xl mx-auto">
 
-        <!-- ==================== TAB 1: DOCUMENT & AI CHAT (PRIMARY) ==================== -->
+        <!-- ==================== TAB 1: DOCUMENT & AI CHAT (DEFAULT) ==================== -->
         <section id="panel-workspace" class="tab-panel animate-fade-in space-y-5">
 
           <!-- 1A. Document Upload & Multimodal Scanner Card -->
@@ -352,7 +408,7 @@
                   <svg class="w-4 h-4 text-accentLight" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12" /></svg>
                   Upload Documents & Scan Images
                 </h3>
-                <p class="text-xs text-gray-400">PDF, Word (.docx), Images (PNG/JPG/WEBP), or TXT. Multiple files supported.</p>
+                <p class="text-xs text-gray-400">PDF, Word (.docx), Images (PNG/JPG/WEBP), or TXT/MD. Multiple files supported.</p>
               </div>
               <div class="flex items-center gap-3">
                 <label class="inline-flex items-center gap-2 cursor-pointer select-none">
@@ -368,7 +424,7 @@
 
             <!-- Drag & Drop Zone -->
             <div id="dropZone" class="relative border-2 border-dashed border-borderDark hover:border-accent/60 bg-obsidian/60 rounded-2xl p-5 text-center transition cursor-pointer group">
-              <input id="fileInput" type="file" multiple accept=".pdf,.docx,.png,.jpg,.jpeg,.webp,.txt" class="absolute inset-0 w-full h-full opacity-0 cursor-pointer" />
+              <input id="fileInput" type="file" multiple accept=".pdf,.docx,.png,.jpg,.jpeg,.webp,.txt,.md" class="absolute inset-0 w-full h-full opacity-0 cursor-pointer" />
               <div class="flex flex-col sm:flex-row items-center justify-center gap-3 pointer-events-none">
                 <div class="w-10 h-10 rounded-xl bg-accent/15 text-accentLight flex items-center justify-center group-hover:scale-105 transition">
                   <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 13h6m-3-3v6m5 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" /></svg>
@@ -383,13 +439,13 @@
             <!-- Processing Status Bar -->
             <div id="docProcessingBanner" class="hidden rounded-xl bg-accent/10 border border-accent/30 px-4 py-3 flex items-center gap-3">
               <div class="w-4 h-4 border-2 border-accentLight border-t-transparent rounded-full animate-spin shrink-0"></div>
-              <span id="docProcessingText" class="text-xs font-medium text-accentLight">Processing document...</span>
+              <span id="docProcessingText" class="text-xs font-medium text-highlightPurple">Processing document...</span>
             </div>
 
             <!-- Uploaded Files Chips -->
             <div id="uploadedFilesBar" class="hidden flex flex-wrap items-center gap-2"></div>
 
-            <!-- Extracted Images Visual Strip (PDF pages / DOCX media / Photos) -->
+            <!-- Extracted Images Visual Strip -->
             <div id="imageStripContainer" class="hidden bg-obsidian/70 border border-borderDark rounded-2xl p-3.5 space-y-3">
               <div class="flex flex-wrap items-center justify-between gap-2">
                 <div class="flex items-center gap-2">
@@ -435,8 +491,8 @@
               </div>
             </div>
 
-            <!-- One-Click Interactive Builders Bar -->
-            <div class="pt-1 border-t border-borderDark/70 flex flex-col lg:flex-row lg:items-center justify-between gap-3">
+            <!-- One-Click Interactive Builders Bar (Up to 50 Items) -->
+            <div class="pt-2 border-t border-borderDark/70 flex flex-col lg:flex-row lg:items-center justify-between gap-3">
               <div class="flex flex-wrap items-center gap-2">
                 <select id="studyFocusSelect" class="rounded-xl bg-obsidian border border-borderDark focus:border-accent px-3 py-2 text-xs text-gray-200 outline-none">
                   <option value="General">Focus: General</option>
@@ -447,17 +503,25 @@
                   <option value="5">5 Items</option>
                   <option value="10" selected>10 Items</option>
                   <option value="15">15 Items</option>
+                  <option value="20">20 Items</option>
+                  <option value="25">25 Items</option>
+                  <option value="30">30 Items</option>
+                  <option value="40">40 Items</option>
+                  <option value="50">50 Items (Full Exam)</option>
                 </select>
               </div>
               <div class="flex flex-wrap items-center gap-2">
-                <button id="buildQuizFromDocBtn" class="px-3.5 py-2 rounded-xl bg-accent/15 hover:bg-accent/25 border border-accent/40 text-xs font-semibold text-accentLight hover:text-white transition">
-                  ⚡ Build Interactive Quiz
+                <button id="buildCompleteSetBtn" class="px-3.5 py-2 rounded-xl bg-gradient-to-r from-accent to-accentLight hover:opacity-95 text-white text-xs font-semibold shadow-md shadow-accent/20 transition">
+                  ✨ Generate Complete Study Set
                 </button>
-                <button id="buildFcFromDocBtn" class="px-3.5 py-2 rounded-xl bg-accent/15 hover:bg-accent/25 border border-accent/40 text-xs font-semibold text-accentLight hover:text-white transition">
-                  🗂️ Build Flashcards
+                <button id="buildQuizFromDocBtn" class="px-3 py-2 rounded-xl bg-accent/15 hover:bg-accent/25 border border-accent/40 text-xs font-semibold text-highlightPurple hover:text-white transition">
+                  ⚡ Quiz
                 </button>
-                <button id="buildRevFromDocBtn" class="px-3.5 py-2 rounded-xl bg-emerald-500/15 hover:bg-emerald-500/25 border border-emerald-500/40 text-xs font-semibold text-emerald-300 hover:text-white transition">
-                  📖 Build Reviewer
+                <button id="buildFcFromDocBtn" class="px-3 py-2 rounded-xl bg-accent/15 hover:bg-accent/25 border border-accent/40 text-xs font-semibold text-highlightPurple hover:text-white transition">
+                  🗂️ Flashcards
+                </button>
+                <button id="buildRevFromDocBtn" class="px-3 py-2 rounded-xl bg-emerald-500/15 hover:bg-emerald-500/25 border border-emerald-500/40 text-xs font-semibold text-emerald-300 hover:text-white transition">
+                  📖 Reviewer
                 </button>
               </div>
             </div>
@@ -491,11 +555,12 @@
             <!-- Quick Command Chips -->
             <div class="px-4 py-2 border-t border-borderDark/60 bg-obsidian/30 flex items-center gap-2 overflow-x-auto no-scrollbar">
               <button class="cmd-chip shrink-0 text-[11px] px-3 py-1.5 rounded-full bg-charcoal hover:bg-accent/20 border border-borderDark hover:border-accent/40 text-gray-300 hover:text-white transition">Summarize Document</button>
-              <button class="cmd-chip shrink-0 text-[11px] px-3 py-1.5 rounded-full bg-charcoal hover:bg-accent/20 border border-borderDark hover:border-accent/40 text-gray-300 hover:text-white transition">Generate 10-Item Quiz</button>
-              <button class="cmd-chip shrink-0 text-[11px] px-3 py-1.5 rounded-full bg-charcoal hover:bg-accent/20 border border-borderDark hover:border-accent/40 text-gray-300 hover:text-white transition">Create 10 Flashcards</button>
-              <button class="cmd-chip shrink-0 text-[11px] px-3 py-1.5 rounded-full bg-charcoal hover:bg-accent/20 border border-borderDark hover:border-accent/40 text-gray-300 hover:text-white transition">Make Reviewer & Glossary</button>
+              <button class="cmd-chip shrink-0 text-[11px] px-3 py-1.5 rounded-full bg-charcoal hover:bg-accent/20 border border-borderDark hover:border-accent/40 text-gray-300 hover:text-white transition">Generate 25-Item Quiz</button>
+              <button class="cmd-chip shrink-0 text-[11px] px-3 py-1.5 rounded-full bg-charcoal hover:bg-accent/20 border border-borderDark hover:border-accent/40 text-gray-300 hover:text-white transition">Generate 50-Item Quiz</button>
+              <button class="cmd-chip shrink-0 text-[11px] px-3 py-1.5 rounded-full bg-charcoal hover:bg-accent/20 border border-borderDark hover:border-accent/40 text-gray-300 hover:text-white transition">Create 50 Flashcards</button>
+              <button class="cmd-chip shrink-0 text-[11px] px-3 py-1.5 rounded-full bg-charcoal hover:bg-accent/20 border border-borderDark hover:border-accent/40 text-gray-300 hover:text-white transition">Full-Text Bolded Reviewer</button>
               <button class="cmd-chip shrink-0 text-[11px] px-3 py-1.5 rounded-full bg-charcoal hover:bg-accent/20 border border-borderDark hover:border-accent/40 text-gray-300 hover:text-white transition">Explain Diagrams/Images</button>
-              <button class="cmd-chip shrink-0 text-[11px] px-3 py-1.5 rounded-full bg-charcoal hover:bg-accent/20 border border-borderDark hover:border-accent/40 text-gray-300 hover:text-white transition">Case/Situational Questions</button>
+              <button class="cmd-chip shrink-0 text-[11px] px-3 py-1.5 rounded-full bg-charcoal hover:bg-accent/20 border border-borderDark hover:border-accent/40 text-gray-300 hover:text-white transition">Situational / Case Analysis</button>
             </div>
 
             <!-- Chat Input Form -->
@@ -515,11 +580,11 @@
           </div>
         </section>
 
-        <!-- ==================== TAB 2: PRACTICE QUIZ ==================== -->
+        <!-- ==================== TAB 2: PRACTICE QUIZ (UP TO 50 ITEMS) ==================== -->
         <section id="panel-quiz" class="tab-panel hidden animate-fade-in space-y-5">
           <!-- Top Generator Strip -->
           <div class="bg-charcoal border border-borderDark rounded-2xl p-4 flex flex-wrap items-center justify-between gap-3">
-            <div class="text-xs text-gray-400">Powered by your active document context.</div>
+            <div class="text-xs text-gray-400">Supports up to <strong class="text-highlightPurple">50 questions</strong> with automatic batching and question navigator.</div>
             <button id="quizTabGenerateBtn" class="px-4 py-2 rounded-xl bg-accent hover:bg-accentLight text-white text-xs font-semibold transition flex items-center gap-1.5">
               <span>⚡ Generate / Regenerate Quiz from Doc</span>
             </button>
@@ -531,25 +596,41 @@
               <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>
             </div>
             <h3 class="text-base font-bold text-white">No Quiz Generated Yet</h3>
-            <p class="text-xs text-gray-400 max-w-sm mx-auto">Upload a document in the first tab and click "Build Interactive Quiz" to practice.</p>
+            <p class="text-xs text-gray-400 max-w-sm mx-auto">Upload a document in the first tab, pick up to 50 items, and click "Quiz" to start practicing.</p>
           </div>
 
           <!-- Active Quiz Container -->
           <div id="quizActiveContainer" class="hidden space-y-5">
+            <!-- Progress & Live Stats -->
             <div class="bg-charcoal border border-borderDark rounded-2xl p-4 flex flex-wrap items-center justify-between gap-4">
               <div class="flex items-center gap-3">
                 <span id="quizProgressText" class="text-sm font-semibold text-white">Question 1 of 10</span>
                 <span id="quizModeTag" class="hidden text-[11px] px-2.5 py-0.5 rounded-full bg-crimson/15 text-red-300 border border-crimson/30">Retry Missed</span>
               </div>
-              <div class="flex items-center gap-4">
-                <span class="text-xs text-gray-400">Score: <strong id="quizLiveScore" class="text-emerald-400 text-sm">0</strong></span>
-                <button id="restartQuizBtn" class="text-xs text-gray-400 hover:text-white underline">Restart</button>
+              <div class="flex items-center gap-4 text-xs">
+                <span class="text-gray-400">Score: <strong id="quizLiveScore" class="text-emerald-400 text-sm">0</strong></span>
+                <span class="text-gray-400">Accuracy: <strong id="quizLiveAccuracy" class="text-highlightPurple text-sm">—</strong></span>
+                <button id="restartQuizBtn" class="text-gray-400 hover:text-white underline">Restart</button>
               </div>
               <div class="w-full h-2 bg-obsidian rounded-full overflow-hidden border border-borderDark">
                 <div id="quizProgressBar" class="h-full bg-gradient-to-r from-accent to-accentLight transition-all duration-300" style="width: 10%"></div>
               </div>
             </div>
 
+            <!-- Clickable Question Navigator Grid (Up to 50 Questions) -->
+            <div class="bg-charcoal border border-borderDark rounded-2xl p-4 space-y-2.5">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <span class="text-xs font-semibold uppercase tracking-wider text-gray-400">Question Navigator</span>
+                <div class="flex items-center gap-3 text-[10px] text-gray-400">
+                  <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded bg-obsidian border border-borderDark inline-block"></span>Unanswered</span>
+                  <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded bg-emerald-500/30 border border-emerald-500 inline-block"></span>Correct</span>
+                  <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded bg-crimson/30 border border-crimson inline-block"></span>Missed</span>
+                </div>
+              </div>
+              <div id="quizNavigatorGrid" class="grid grid-cols-5 sm:grid-cols-10 gap-1.5"></div>
+            </div>
+
+            <!-- Question Card -->
             <div id="quizQuestionCard" class="bg-charcoal border border-borderDark rounded-2xl p-6 sm:p-8 space-y-6 shadow-xl">
               <h3 id="quizQuestionText" class="text-base sm:text-lg font-semibold text-white leading-relaxed"></h3>
               <div id="quizOptionsList" class="space-y-3"></div>
@@ -557,11 +638,19 @@
                 <div class="flex items-center gap-2 text-xs font-bold uppercase tracking-wider" id="quizFeedbackLabel"></div>
                 <p id="quizExplanationText" class="text-sm text-gray-300 leading-relaxed"></p>
               </div>
-              <div class="flex justify-end pt-2">
-                <button id="quizNextBtn" class="hidden px-6 py-2.5 rounded-xl bg-accent hover:bg-accentLight text-white text-sm font-semibold transition flex items-center gap-2">
-                  <span id="quizNextBtnText">Next Question</span>
-                  <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" /></svg>
+              <div class="flex items-center justify-between pt-2">
+                <button id="quizPrevBtn" class="px-4 py-2 rounded-xl bg-obsidian hover:bg-charcoalHover border border-borderDark text-xs font-medium text-gray-300 hover:text-white transition">
+                  ← Previous
                 </button>
+                <div class="flex items-center gap-2">
+                  <button id="quizFinishEarlyBtn" class="px-4 py-2 rounded-xl bg-obsidian hover:bg-charcoalHover border border-borderDark text-xs font-medium text-gray-400 hover:text-white transition">
+                    Finish & Grade
+                  </button>
+                  <button id="quizNextBtn" class="px-5 py-2.5 rounded-xl bg-accent hover:bg-accentLight text-white text-xs sm:text-sm font-semibold transition flex items-center gap-1.5">
+                    <span id="quizNextBtnText">Next Question</span>
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" /></svg>
+                  </button>
+                </div>
               </div>
             </div>
 
@@ -576,7 +665,7 @@
               </div>
               <div class="grid grid-cols-3 gap-3 max-w-md mx-auto">
                 <div class="bg-obsidian border border-borderDark rounded-xl p-3">
-                  <div id="summaryScorePct" class="text-2xl font-extrabold text-accentLight">0%</div>
+                  <div id="summaryScorePct" class="text-2xl font-extrabold text-highlightPurple">0%</div>
                   <div class="text-[11px] text-gray-400">Accuracy</div>
                 </div>
                 <div class="bg-obsidian border border-borderDark rounded-xl p-3">
@@ -610,7 +699,7 @@
               <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10" /></svg>
             </div>
             <h3 class="text-base font-bold text-white">No Flashcards Yet</h3>
-            <p class="text-xs text-gray-400 max-w-sm mx-auto">Build flashcards from your uploaded document to start active recall.</p>
+            <p class="text-xs text-gray-400 max-w-sm mx-auto">Build up to 50 flashcards from your uploaded document to start active recall.</p>
           </div>
 
           <div id="fcActiveContainer" class="hidden space-y-5">
@@ -654,9 +743,9 @@
                 <span>2 · Hard</span>
                 <span class="text-[10px] font-normal text-amber-300/70">Review again</span>
               </button>
-              <button data-rate="good" class="fc-rate-btn py-3 px-4 rounded-xl bg-accent/15 hover:bg-accent/25 border border-accent/40 text-accentLight font-semibold text-sm transition flex flex-col items-center">
+              <button data-rate="good" class="fc-rate-btn py-3 px-4 rounded-xl bg-accent/15 hover:bg-accent/25 border border-accent/40 text-highlightPurple font-semibold text-sm transition flex flex-col items-center">
                 <span>3 · Good</span>
-                <span class="text-[10px] font-normal text-accentLight/70">Solid recall</span>
+                <span class="text-[10px] font-normal text-highlightPurple/70">Solid recall</span>
               </button>
               <button data-rate="easy" class="fc-rate-btn py-3 px-4 rounded-xl bg-emerald-500/15 hover:bg-emerald-500/25 border border-emerald-500/30 text-emerald-300 font-semibold text-sm transition flex flex-col items-center">
                 <span>4 · Easy</span>
@@ -666,59 +755,50 @@
           </div>
         </section>
 
-        <!-- ==================== TAB 4: AI REVIEWER & GLOSSARY ==================== -->
-        <section id="panel-reviewer" class="tab-panel hidden animate-fade-in space-y-6">
-          <div class="bg-charcoal border border-borderDark rounded-2xl p-4 flex flex-wrap items-center justify-between gap-3">
-            <div class="text-xs text-gray-400">Structured outline, summary, and searchable key-terms glossary.</div>
-            <button id="revTabGenerateBtn" class="px-4 py-2 rounded-xl bg-emerald-500/20 hover:bg-emerald-500/30 border border-emerald-500/40 text-emerald-300 text-xs font-semibold transition">
-              📖 Generate / Regenerate Reviewer from Doc
-            </button>
+        <!-- ==================== TAB 4: FULL-TEXT BOLDED & BULLETED STUDY GUIDE REVIEWER ==================== -->
+        <section id="panel-reviewer" class="tab-panel hidden animate-fade-in space-y-5">
+          <!-- Top Action Bar -->
+          <div class="bg-charcoal border border-borderDark rounded-2xl p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div>
+              <div class="text-sm font-bold text-white">Full-Text Bolded & Bulleted Study Guide</div>
+              <div class="text-xs text-gray-400">All original sentences preserved · Unbulleted main points · Bolded key terms</div>
+            </div>
+            <div class="flex flex-wrap items-center gap-2">
+              <button id="revTabGenerateBtn" class="px-4 py-2 rounded-xl bg-emerald-500/20 hover:bg-emerald-500/30 border border-emerald-500/40 text-emerald-300 text-xs font-semibold transition">
+                📖 Generate / Regenerate Reviewer
+              </button>
+              <button id="copyReviewerBtn" class="px-3.5 py-2 rounded-xl bg-obsidian hover:bg-charcoalHover border border-borderDark text-xs font-medium text-gray-300 hover:text-white transition flex items-center gap-1.5">
+                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" /></svg>
+                Copy Reviewer
+              </button>
+            </div>
           </div>
 
           <div id="revEmptyState" class="bg-charcoal border border-borderDark rounded-2xl p-10 text-center space-y-3">
             <div class="w-12 h-12 rounded-2xl bg-accent/15 text-accentLight flex items-center justify-center mx-auto">
               <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" /></svg>
             </div>
-            <h3 class="text-base font-bold text-white">No Reviewer Built Yet</h3>
-            <p class="text-xs text-gray-400 max-w-sm mx-auto">Build a reviewer from your uploaded document to view an executive summary, outline, and glossary.</p>
+            <h3 class="text-base font-bold text-white">No Study Guide Reviewer Built Yet</h3>
+            <p class="text-xs text-gray-400 max-w-sm mx-auto">Upload a document or notes and click "Generate Reviewer" to create a full-text bolded & bulleted study guide.</p>
           </div>
 
-          <div id="revActiveContainer" class="hidden space-y-6">
-            <div class="bg-charcoal border border-borderDark rounded-2xl p-6 space-y-3">
-              <div class="flex flex-wrap items-center justify-between gap-3">
-                <h3 class="text-base font-bold text-white flex items-center gap-2">
-                  <span class="w-2 h-2 rounded-full bg-accentLight"></span>
-                  Executive Summary
-                </h3>
-                <button id="copyReviewerBtn" class="px-3.5 py-1.5 rounded-xl bg-obsidian hover:bg-charcoalHover border border-borderDark text-xs font-medium text-gray-300 hover:text-white transition flex items-center gap-1.5">
-                  <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" /></svg>
-                  Copy Reviewer
-                </button>
+          <!-- Active Reviewer Content -->
+          <div id="revActiveContainer" class="hidden space-y-5">
+            <!-- Controls: Search + Active Recall Blur Toggle -->
+            <div class="bg-charcoal border border-borderDark rounded-2xl p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+              <div class="relative flex-1 max-w-md">
+                <input id="reviewerSearchInput" type="text" placeholder="Search reviewer headings, bullets, or key terms..." class="w-full rounded-xl bg-obsidian border border-borderDark focus:border-accent pl-9 pr-3 py-2 text-xs text-gray-100 placeholder-gray-500 outline-none" />
+                <svg class="w-4 h-4 text-gray-500 absolute left-3 top-2.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" /></svg>
               </div>
-              <p id="revSummaryText" class="text-sm text-gray-300 leading-relaxed"></p>
+              <label class="inline-flex items-center gap-2.5 cursor-pointer select-none bg-obsidian px-3.5 py-2 rounded-xl border border-borderDark">
+                <input id="blurKeyTermsToggle" type="checkbox" class="sr-only peer" />
+                <div class="w-9 h-5 bg-charcoal border border-borderDark peer-checked:bg-accent rounded-full relative transition after:content-[''] after:absolute after:top-0.5 after:left-0.5 after:bg-white after:w-3.5 after:h-3.5 after:rounded-full after:transition-all peer-checked:after:translate-x-4"></div>
+                <span class="text-xs text-gray-200 font-medium">Blur Key Terms (Active Recall)</span>
+              </label>
             </div>
 
-            <div class="bg-charcoal border border-borderDark rounded-2xl p-6 space-y-4">
-              <h3 class="text-base font-bold text-white flex items-center gap-2">
-                <span class="w-2 h-2 rounded-full bg-accentLight"></span>
-                Structured Outline & Key Concepts
-              </h3>
-              <div id="revOutlineList" class="space-y-4"></div>
-            </div>
-
-            <div class="bg-charcoal border border-borderDark rounded-2xl p-6 space-y-4">
-              <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-                <h3 class="text-base font-bold text-white flex items-center gap-2">
-                  <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
-                  Key Terms Glossary
-                </h3>
-                <div class="relative w-full sm:w-64">
-                  <input id="glossarySearchInput" type="text" placeholder="Filter terms..." class="w-full rounded-xl bg-obsidian border border-borderDark focus:border-accent pl-9 pr-3 py-2 text-xs text-gray-100 placeholder-gray-500 outline-none" />
-                  <svg class="w-4 h-4 text-gray-500 absolute left-3 top-2.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" /></svg>
-                </div>
-              </div>
-              <div id="revGlossaryGrid" class="grid grid-cols-1 md:grid-cols-2 gap-3"></div>
-            </div>
+            <!-- Full-Text Sections (Unbulleted Main Points + Bulleted Original Sentences) -->
+            <div id="revFullTextContainer" class="space-y-4"></div>
           </div>
         </section>
 
@@ -726,55 +806,141 @@
     </div>
   </main>
 
-  <!-- ==================== API SETTINGS MODAL ==================== -->
-  <div id="apiSettingsModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/75 backdrop-blur-sm p-4">
-    <div class="bg-charcoal border border-borderDark rounded-2xl max-w-md w-full p-6 space-y-5 shadow-2xl animate-fade-in">
-      <div class="flex items-center justify-between">
+  <!-- ==================== UNIFIED 3-PROVIDER API SETTINGS MODAL ==================== -->
+  <div id="apiSettingsModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 backdrop-blur-sm p-4">
+    <div class="bg-charcoal border border-borderDark rounded-2xl max-w-xl w-full max-h-[90vh] flex flex-col shadow-2xl animate-fade-in overflow-hidden">
+      <!-- Modal Header -->
+      <div class="px-6 py-4 border-b border-borderDark flex items-center justify-between bg-obsidian/50 shrink-0">
         <div>
-          <h3 class="text-base font-bold text-white">Gemini API Settings</h3>
-          <p class="text-xs text-gray-400 mt-0.5">Supports modern <code class="text-accentLight">AQ.</code> & legacy <code class="text-accentLight">AIza</code> keys</p>
+          <h3 class="text-base font-bold text-white">3-Provider AI Settings</h3>
+          <p class="text-xs text-gray-400 mt-0.5">Keys are saved privately in your browser's <code class="text-highlightPurple">localStorage</code> — never uploaded to GitHub.</p>
         </div>
         <button id="closeApiModalBtn" class="p-1.5 rounded-lg text-gray-400 hover:text-white hover:bg-obsidian">
           <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" /></svg>
         </button>
       </div>
 
-      <div class="space-y-4">
-        <!-- API Key Field -->
-        <div>
-          <label for="apiKeyInput" class="block text-xs font-semibold uppercase tracking-wider text-gray-400 mb-1.5">Google AI Studio API Key</label>
-          <div class="relative">
-            <input id="apiKeyInput" type="password" placeholder="Paste your AQ... or AIza... key here" autocomplete="off" class="w-full rounded-xl bg-obsidian border border-borderDark focus:border-accent pl-3.5 pr-16 py-2.5 text-xs text-white placeholder-gray-500 outline-none font-mono" />
-            <button id="toggleApiKeyVisBtn" type="button" class="absolute right-2.5 top-2 text-[11px] text-gray-400 hover:text-white px-2 py-0.5 rounded bg-charcoal border border-borderDark">Show</button>
+      <!-- Modal Scrollable Body -->
+      <div class="flex-1 overflow-y-auto p-6 space-y-5">
+
+        <!-- 1. GOOGLE GEMINI -->
+        <div class="bg-obsidian/70 border border-borderDark rounded-2xl p-4 space-y-3">
+          <div class="flex items-center justify-between">
+            <div class="flex items-center gap-2">
+              <span class="provider-dot-gemini w-2.5 h-2.5 rounded-full bg-gray-500"></span>
+              <h4 class="text-sm font-bold text-white">1. Google Gemini</h4>
+              <span class="text-[10px] px-2 py-0.5 rounded-full bg-accent/15 text-highlightPurple border border-accent/30">Primary · Best for PDFs & OCR</span>
+            </div>
+            <button type="button" data-test-provider="gemini" class="test-provider-btn text-xs px-3 py-1 rounded-lg bg-charcoal hover:bg-charcoalHover border border-borderDark text-accentLight hover:text-white font-semibold transition">Test</button>
           </div>
-          <p class="text-[11px] text-gray-500 mt-1.5 leading-relaxed">
-            Stored strictly in your browser's <code class="text-gray-300">localStorage</code> and sent via the <code class="text-gray-300">x-goog-api-key</code> header. Never hardcoded in source code.
-          </p>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
+              <label class="block text-[11px] font-semibold text-gray-400 mb-1">API Key (AIza... or AQ....)</label>
+              <input id="geminiKeyInput" type="password" placeholder="Paste Gemini key..." autocomplete="off" class="w-full rounded-xl bg-charcoal border border-borderDark focus:border-accent px-3 py-2 text-xs text-white placeholder-gray-500 outline-none font-mono" />
+            </div>
+            <div>
+              <label class="block text-[11px] font-semibold text-gray-400 mb-1">Model</label>
+              <select id="geminiModelSelect" class="w-full rounded-xl bg-charcoal border border-borderDark focus:border-accent px-3 py-2 text-xs text-white outline-none">
+                <option value="gemini-3.8-flash">gemini-3.8-flash (Default)</option>
+                <option value="gemini-4-hydrogen">gemini-4-hydrogen</option>
+                <option value="gemini-3.6-flash">gemini-3.6-flash</option>
+                <option value="gemini-3.5-flash-lite">gemini-3.5-flash-lite</option>
+                <option value="gemini-3.1-flash-lite">gemini-3.1-flash-lite</option>
+                <option value="custom">Custom Model ID...</option>
+              </select>
+              <input id="geminiCustomModelInput" type="text" placeholder="Custom Gemini model ID" class="hidden mt-1.5 w-full rounded-xl bg-charcoal border border-borderDark focus:border-accent px-3 py-1.5 text-xs text-white outline-none font-mono" />
+            </div>
+          </div>
+          <div id="testResult-gemini" class="hidden text-[11px] rounded-lg p-2.5 border"></div>
         </div>
 
-        <!-- Model Selector -->
-        <div>
-          <label for="modelSelect" class="block text-xs font-semibold uppercase tracking-wider text-gray-400 mb-1.5">Gemini Model</label>
-          <select id="modelSelect" class="w-full rounded-xl bg-obsidian border border-borderDark focus:border-accent px-3.5 py-2.5 text-xs text-white outline-none">
-            <option value="gemini-2.5-flash">gemini-2.5-flash (Default — Reliable Free Tier)</option>
-            <option value="gemini-4-hydrogen">gemini-4-hydrogen (Latest Gemini 4)</option>
-            <option value="gemini-3.5-flash-lite">gemini-3.5-flash-lite (Fastest / Lowest Cost)</option>
-            <option value="custom">Custom Model ID...</option>
-          </select>
-          <input id="customModelInput" type="text" placeholder="Enter custom model ID (e.g., gemini-2.5-pro)" class="hidden mt-2 w-full rounded-xl bg-obsidian border border-borderDark focus:border-accent px-3.5 py-2.5 text-xs text-white placeholder-gray-500 outline-none font-mono" />
+        <!-- 2. OPENROUTER -->
+        <div class="bg-obsidian/70 border border-borderDark rounded-2xl p-4 space-y-3">
+          <div class="flex items-center justify-between">
+            <div class="flex items-center gap-2">
+              <span class="provider-dot-openrouter w-2.5 h-2.5 rounded-full bg-gray-500"></span>
+              <h4 class="text-sm font-bold text-white">2. OpenRouter</h4>
+              <span class="text-[10px] px-2 py-0.5 rounded-full bg-emerald-500/15 text-emerald-300 border border-emerald-500/30">Free Backup · Text & Vision</span>
+            </div>
+            <button type="button" data-test-provider="openrouter" class="test-provider-btn text-xs px-3 py-1 rounded-lg bg-charcoal hover:bg-charcoalHover border border-borderDark text-accentLight hover:text-white font-semibold transition">Test</button>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
+              <label class="block text-[11px] font-semibold text-gray-400 mb-1">API Key (sk-or-...)</label>
+              <input id="openrouterKeyInput" type="password" placeholder="Paste OpenRouter key..." autocomplete="off" class="w-full rounded-xl bg-charcoal border border-borderDark focus:border-accent px-3 py-2 text-xs text-white placeholder-gray-500 outline-none font-mono" />
+            </div>
+            <div>
+              <label class="block text-[11px] font-semibold text-gray-400 mb-1">Model</label>
+              <select id="openrouterModelSelect" class="w-full rounded-xl bg-charcoal border border-borderDark focus:border-accent px-3 py-2 text-xs text-white outline-none">
+                <option value="openrouter/free">openrouter/free (Free Models Router)</option>
+                <option value="custom">Custom Model ID...</option>
+              </select>
+              <input id="openrouterCustomModelInput" type="text" placeholder="e.g., nvidia/nemotron-3.5-super-vl:free" class="hidden mt-1.5 w-full rounded-xl bg-charcoal border border-borderDark focus:border-accent px-3 py-1.5 text-xs text-white outline-none font-mono" />
+            </div>
+          </div>
+          <div id="testResult-openrouter" class="hidden text-[11px] rounded-lg p-2.5 border"></div>
         </div>
 
-        <!-- Test Connection Result Box -->
-        <div id="apiTestResult" class="hidden rounded-xl p-3 text-xs leading-relaxed border"></div>
+        <!-- 3. GROQ -->
+        <div class="bg-obsidian/70 border border-borderDark rounded-2xl p-4 space-y-3">
+          <div class="flex items-center justify-between">
+            <div class="flex items-center gap-2">
+              <span class="provider-dot-groq w-2.5 h-2.5 rounded-full bg-gray-500"></span>
+              <h4 class="text-sm font-bold text-white">3. Groq</h4>
+              <span class="text-[10px] px-2 py-0.5 rounded-full bg-amber-500/15 text-amber-300 border border-amber-500/30">Ultra-Fast · Auto-Paced</span>
+            </div>
+            <button type="button" data-test-provider="groq" class="test-provider-btn text-xs px-3 py-1 rounded-lg bg-charcoal hover:bg-charcoalHover border border-borderDark text-accentLight hover:text-white font-semibold transition">Test</button>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div class="sm:col-span-2">
+              <label class="block text-[11px] font-semibold text-gray-400 mb-1">API Key (gsk_...)</label>
+              <input id="groqKeyInput" type="password" placeholder="Paste Groq key..." autocomplete="off" class="w-full rounded-xl bg-charcoal border border-borderDark focus:border-accent px-3 py-2 text-xs text-white placeholder-gray-500 outline-none font-mono" />
+            </div>
+            <div>
+              <label class="block text-[11px] font-semibold text-gray-400 mb-1">Text Model</label>
+              <select id="groqModelSelect" class="w-full rounded-xl bg-charcoal border border-borderDark focus:border-accent px-3 py-2 text-xs text-white outline-none">
+                <option value="openai/gpt-oss-120b">openai/gpt-oss-120b (Default)</option>
+                <option value="openai/gpt-oss-20b">openai/gpt-oss-20b (Fastest)</option>
+                <option value="custom">Custom Model ID...</option>
+              </select>
+              <input id="groqCustomModelInput" type="text" placeholder="Custom Groq text model ID" class="hidden mt-1.5 w-full rounded-xl bg-charcoal border border-borderDark focus:border-accent px-3 py-1.5 text-xs text-white outline-none font-mono" />
+            </div>
+            <div>
+              <label class="block text-[11px] font-semibold text-gray-400 mb-1">Vision / OCR Model</label>
+              <select id="groqVisionModelSelect" class="w-full rounded-xl bg-charcoal border border-borderDark focus:border-accent px-3 py-2 text-xs text-white outline-none">
+                <option value="qwen/qwen3.8-27b">qwen/qwen3.8-27b (Default Vision)</option>
+              </select>
+            </div>
+          </div>
+          <div id="testResult-groq" class="hidden text-[11px] rounded-lg p-2.5 border"></div>
+        </div>
+
+        <!-- 4. OPTIONAL CLOUDFLARE WORKER PROXY -->
+        <div class="bg-obsidian/70 border border-borderDark rounded-2xl p-4 space-y-3">
+          <div>
+            <h4 class="text-sm font-bold text-white">Optional: Cloudflare Worker Proxy</h4>
+            <p class="text-[11px] text-gray-400 mt-0.5">Route requests through your own Worker so encrypted keys stay off GitHub. Sends <code class="text-highlightPurple">X-App-Pin</code> header if PIN is set.</p>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+            <div class="sm:col-span-2">
+              <label class="block text-[11px] font-semibold text-gray-400 mb-1">Worker URL</label>
+              <input id="proxyUrlInput" type="url" placeholder="https://your-worker.yourname.workers.dev" class="w-full rounded-xl bg-charcoal border border-borderDark focus:border-accent px-3 py-2 text-xs text-white placeholder-gray-500 outline-none font-mono" />
+            </div>
+            <div>
+              <label class="block text-[11px] font-semibold text-gray-400 mb-1">Optional PIN</label>
+              <input id="proxyPinInput" type="password" placeholder="e.g., 1234" class="w-full rounded-xl bg-charcoal border border-borderDark focus:border-accent px-3 py-2 text-xs text-white placeholder-gray-500 outline-none font-mono" />
+            </div>
+          </div>
+        </div>
+
       </div>
 
-      <div class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-borderDark">
-        <button id="testConnectionBtn" type="button" class="px-3.5 py-2 rounded-xl bg-obsidian hover:bg-charcoalHover border border-borderDark text-xs font-semibold text-accentLight hover:text-white transition">
-          Test Connection
-        </button>
+      <!-- Modal Footer -->
+      <div class="px-6 py-4 border-t border-borderDark bg-obsidian/50 flex items-center justify-between gap-2 shrink-0">
+        <button id="toggleShowAllKeysBtn" type="button" class="text-xs text-gray-400 hover:text-white transition">Show Keys</button>
         <div class="flex items-center gap-2">
-          <button id="clearApiKeyBtn" type="button" class="px-3 py-2 rounded-xl bg-obsidian hover:bg-crimson/20 border border-borderDark text-xs text-gray-400 hover:text-red-300 transition">Clear</button>
-          <button id="saveApiSettingsBtn" type="button" class="px-4 py-2 rounded-xl bg-accent hover:bg-accentLight text-xs font-semibold text-white transition">Save Settings</button>
+          <button id="clearAllKeysBtn" type="button" class="px-3.5 py-2 rounded-xl bg-obsidian hover:bg-crimson/20 border border-borderDark text-xs text-gray-400 hover:text-red-300 transition">Clear All</button>
+          <button id="saveApiSettingsBtn" type="button" class="px-5 py-2 rounded-xl bg-accent hover:bg-accentLight text-xs font-semibold text-white transition">Save Settings</button>
         </div>
       </div>
     </div>
@@ -803,34 +969,60 @@
   <!-- ==================== APPLICATION SCRIPT ==================== -->
   <script>
     (() => {
+      // =========================================================================
+      // 0. DEFAULT KEYS CONFIG (NEVER HARDCODE REAL KEYS IN A PUBLIC GITHUB REPO)
+      //    Keys entered in the API Settings UI are saved privately in localStorage
+      //    and automatically merged with this object.
+      // =========================================================================
+      const DEFAULT_KEYS = {
+        gemini: "",
+        openrouter: "",
+        groq: "",
+        proxyUrl: "",
+        proxyPin: ""
+      };
+
       // Configure PDF.js worker
       if (window.pdfjsLib) {
         pdfjsLib.GlobalWorkerOptions.workerSrc = "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";
       }
 
       // =========================================================================
-      // 1. STORAGE KEYS & STATE
+      // 1. STORAGE KEYS & APPLICATION STATE
       // =========================================================================
-      const SETS_KEY = "studypulse_doc_sets_v2";
-      const API_KEY_STORAGE = "studypulse_api_key_v2";
-      const MODEL_STORAGE = "studypulse_model_v2";
-      const STREAK_KEY = "studypulse_streak_v2";
+      const SETS_KEY = "studypulse_doc_sets_v3";
+      const CONFIG_KEY = "studypulse_provider_config_v3";
+      const STREAK_KEY = "studypulse_streak_v3";
 
+      const PROVIDER_ORDER = ["gemini", "openrouter", "groq"];
+      const PROVIDER_LABELS = { gemini: "Gemini", openrouter: "OpenRouter", groq: "Groq" };
+
+      const DEFAULT_CONFIG = {
+        activeProvider: "gemini",
+        autoFallback: true,
+        keys: { ...DEFAULT_KEYS },
+        models: {
+          gemini: "gemini-3.8-flash",
+          openrouter: "openrouter/free",
+          groq: "openai/gpt-oss-120b",
+          groqVision: "qwen/qwen3.8-27b"
+        }
+      };
+
+      let appConfig = JSON.parse(JSON.stringify(DEFAULT_CONFIG));
       let studySets = [];
       let activeSetId = null;
       let currentTab = "workspace";
 
       // Runtime Multimodal Image Store (kept in memory to avoid localStorage 5MB quota overflow)
-      // Each item: { id, label, mimeType, base64, dataUrl, selected, isScannedHint, ocrDone }
       let extractedImages = [];
       let uploadedFileNames = [];
 
-      // Quiz State
+      // Quiz State (supports up to 50 questions + random access via Navigator Grid)
       let quizQuestions = [];
+      let quizAnswers = []; // array of { selectedIdx, isCorrect } | null per question
       let quizIndex = 0;
-      let quizScore = 0;
       let quizMissedIndices = [];
-      let quizAnswered = false;
       let isRetryMissedMode = false;
 
       // Flashcard State
@@ -850,75 +1042,65 @@
       let pomoRemaining = 25 * 60;
       let pomoInterval = null;
 
+      // Pre-loaded Sample Notes & Demo Set (Formatted in Strict Full-Text Bolded & Bulleted Style)
       const SAMPLE_NOTES = `Human Memory & Cognitive Processing
 
 1. The Multi-Store Model (Atkinson & Shiffrin, 1968)
-Memory consists of three structural stores:
-- Sensory Memory: Holds incoming sensory information for a fraction of a second (iconic memory for vision ~0.5s, echoic memory for sound ~3-4s). Attention transfers data to Short-Term Memory.
-- Short-Term Memory (STM): Limited capacity (Miller's Law: 7 ± 2 chunks) and brief duration (15-30 seconds without rehearsal). Maintenance rehearsal keeps items in STM; elaborative rehearsal transfers them to LTM.
-- Long-Term Memory (LTM): Virtually unlimited capacity and duration. Divided into Explicit (Declarative) and Implicit (Non-declarative) memory.
+Memory consists of three structural stores that process information sequentially.
+Sensory Memory holds incoming sensory information for a fraction of a second, including iconic memory for vision (~0.5s) and echoic memory for sound (~3–4s), and attention transfers selected data to Short-Term Memory.
+Short-Term Memory (STM) has a limited capacity described by Miller's Law (7 ± 2 chunks) and a brief duration of 15–30 seconds without rehearsal.
+Maintenance rehearsal keeps items active in STM, whereas elaborative rehearsal links new information to existing knowledge to transfer it into Long-Term Memory.
+Long-Term Memory (LTM) has virtually unlimited capacity and duration and is divided into Explicit (Declarative) and Implicit (Non-declarative) memory systems.
 
 2. Types of Long-Term Memory
-- Explicit Memory (conscious recall):
-  * Semantic Memory: General world knowledge, facts, and concepts (e.g., knowing Paris is the capital of France).
-  * Episodic Memory: Personal autobiographical events tied to time and place (e.g., remembering your first day of college).
-- Implicit Memory (unconscious):
-  * Procedural Memory: Motor skills and habits (e.g., riding a bicycle, typing).
-  * Priming: Enhanced identification of objects or words due to recent exposure.
+Explicit Memory involves conscious recall and is split into Semantic Memory for general world knowledge, facts, and concepts, and Episodic Memory for personal autobiographical events tied to time and place.
+Implicit Memory operates unconsciously and includes Procedural Memory for motor skills and habits like riding a bicycle, as well as Priming, which is enhanced identification of objects or words due to recent exposure.
 
 3. Forgetting & Retrieval
-- Ebbinghaus Forgetting Curve: Rapid initial forgetting that levels off over time. Spaced repetition combats this decay.
-- Proactive Interference: Old information disrupts the recall of new information.
-- Retroactive Interference: New information disrupts the recall of old information.
-- Encoding Specificity Principle: Retrieval is most effective when conditions at retrieval match conditions at encoding.`;
+The Ebbinghaus Forgetting Curve demonstrates rapid initial forgetting right after learning that gradually levels off over time, and spaced repetition effectively combats this decay.
+Proactive Interference occurs when old information disrupts the recall of new information, while Retroactive Interference occurs when new information disrupts the recall of old information.
+The Encoding Specificity Principle states that retrieval is most effective when environmental or internal conditions at retrieval match the conditions present at encoding.`;
 
       const DEMO_SET = {
-        id: "demo-memory-doc",
+        id: "demo-memory-v3",
         title: "Human Memory & Cognitive Processing",
         focus: "Exam-Ready",
         createdAt: Date.now(),
         sourceNotes: SAMPLE_NOTES,
         bestScore: null,
-        summary: "Human memory operates through sensory, short-term, and long-term stores. Information moves into long-term storage via elaborative rehearsal, where it is organized into explicit (semantic and episodic) and implicit (procedural) systems. Retrieval depends heavily on context and is challenged by interference and natural decay, which spaced repetition effectively counters.",
-        outline: [
+        reviewerSections: [
           {
-            heading: "Multi-Store Model (Atkinson & Shiffrin)",
-            points: [
-              "Sensory Memory captures brief impressions (iconic ~0.5s, echoic ~3–4s).",
-              "Short-Term Memory holds 7 ± 2 chunks for 15–30 seconds unless rehearsed.",
-              "Elaborative rehearsal links new info to existing knowledge for Long-Term Memory."
+            mainPoint: "1. The Multi-Store Model (Atkinson & Shiffrin, 1968)",
+            bullets: [
+              "**Memory** consists of **three structural stores** that process information sequentially.",
+              "**Sensory Memory** holds incoming sensory information for a fraction of a second, including **iconic memory** for vision (~0.5s) and **echoic memory** for sound (~3–4s), and **attention** transfers selected data to **Short-Term Memory**.",
+              "**Short-Term Memory (STM)** has a limited capacity described by **Miller's Law (7 ± 2 chunks)** and a brief duration of **15–30 seconds** without rehearsal.",
+              "**Maintenance rehearsal** keeps items active in STM, whereas **elaborative rehearsal** links new information to existing knowledge to transfer it into **Long-Term Memory**.",
+              "**Long-Term Memory (LTM)** has virtually **unlimited capacity and duration** and is divided into **Explicit (Declarative)** and **Implicit (Non-declarative)** memory systems."
             ]
           },
           {
-            heading: "Long-Term Memory Systems",
-            points: [
-              "Explicit (Declarative): Consciously recalled facts (Semantic) and personal events (Episodic).",
-              "Implicit (Non-declarative): Unconscious skills (Procedural) and exposure effects (Priming)."
+            mainPoint: "2. Types of Long-Term Memory",
+            bullets: [
+              "**Explicit Memory** involves **conscious recall** and is split into **Semantic Memory** for general world knowledge, facts, and concepts, and **Episodic Memory** for personal autobiographical events tied to time and place.",
+              "**Implicit Memory** operates **unconsciously** and includes **Procedural Memory** for motor skills and habits like riding a bicycle, as well as **Priming**, which is enhanced identification of objects or words due to recent exposure."
             ]
           },
           {
-            heading: "Forgetting & Retrieval Dynamics",
-            points: [
-              "Ebbinghaus Forgetting Curve shows steep early decay; spaced repetition flattens it.",
-              "Proactive interference = old blocks new; Retroactive interference = new blocks old.",
-              "Encoding Specificity: Matching study and test contexts boosts recall."
+            mainPoint: "3. Forgetting & Retrieval",
+            bullets: [
+              "The **Ebbinghaus Forgetting Curve** demonstrates **rapid initial forgetting** right after learning that gradually levels off over time, and **spaced repetition** effectively combats this decay.",
+              "**Proactive Interference** occurs when **old information disrupts the recall of new information**, while **Retroactive Interference** occurs when **new information disrupts the recall of old information**.",
+              "The **Encoding Specificity Principle** states that **retrieval is most effective** when environmental or internal conditions at retrieval **match the conditions present at encoding**."
             ]
           }
         ],
-        glossary: [
-          { term: "Iconic Memory", definition: "Brief visual sensory memory lasting roughly 0.5 seconds." },
-          { term: "Miller's Law", definition: "The principle that Short-Term Memory holds about 7 ± 2 chunks of information." },
-          { term: "Semantic Memory", definition: "Explicit long-term memory for general facts, concepts, and world knowledge." },
-          { term: "Episodic Memory", definition: "Explicit long-term memory for personal experiences tied to specific times and places." },
-          { term: "Procedural Memory", definition: "Implicit memory for motor skills and habits, such as riding a bike." },
-          { term: "Proactive Interference", definition: "When previously learned information disrupts the recall of newly learned information." }
-        ],
         flashcards: [
           { front: "What is the capacity and duration of Short-Term Memory?", back: "Capacity: 7 ± 2 chunks (Miller's Law). Duration: 15–30 seconds without rehearsal.", status: "new" },
-          { front: "Differentiate Semantic vs. Episodic Memory.", back: "Semantic memory stores general facts and concepts; Episodic memory stores personal autobiographical events.", status: "new" },
+          { front: "Differentiate Semantic vs. Episodic Memory.", back: "Semantic memory stores general facts and concepts; Episodic memory stores personal autobiographical events tied to time and place.", status: "new" },
           { front: "What is Proactive Interference?", back: "When OLD information disrupts the recall of NEW information.", status: "new" },
           { front: "What is Retroactive Interference?", back: "When NEW information disrupts the recall of OLD information.", status: "new" },
-          { front: "How does the Encoding Specificity Principle improve recall?", back: "Retrieval is most effective when the context or internal state at recall matches the conditions during encoding.", status: "new" }
+          { front: "What does the Encoding Specificity Principle state?", back: "Retrieval is most effective when conditions at retrieval match the conditions present at encoding.", status: "new" }
         ],
         quiz: [
           {
@@ -937,19 +1119,19 @@ Memory consists of three structural stores:
             question: "According to the Multi-Store Model, which process is most effective for transferring information from Short-Term Memory to Long-Term Memory?",
             options: ["Iconic scanning", "Elaborative rehearsal", "Passive decay", "Sensory gating"],
             correctIndex: 1,
-            explanation: "Elaborative rehearsal connects new information with existing knowledge and meaning, creating durable long-term memories."
+            explanation: "Elaborative rehearsal links new information with existing knowledge to create durable long-term memories."
           },
           {
             question: "Remembering the exact restaurant where you celebrated your 18th birthday is an example of:",
             options: ["Semantic Memory", "Procedural Memory", "Episodic Memory", "Sensory Memory"],
             correctIndex: 2,
-            explanation: "Episodic memory stores autobiographical events tied to a specific time and place."
+            explanation: "Episodic memory stores personal autobiographical events tied to a specific time and place."
           },
           {
             question: "What does the Ebbinghaus Forgetting Curve demonstrate about human memory?",
-            options: ["Forgetting happens linearly at a constant rate", "Most forgetting occurs rapidly right after learning, then levels off", "Short-term memory has unlimited capacity", "Spaced repetition has no effect on retention"],
+            options: ["Forgetting happens linearly at a constant rate", "Rapid initial forgetting occurs right after learning, then gradually levels off", "Short-term memory has unlimited capacity", "Spaced repetition has no effect on retention"],
             correctIndex: 1,
-            explanation: "Ebbinghaus showed that memory drops sharply shortly after learning before plateauing, which is why spaced repetition is so effective."
+            explanation: "The Ebbinghaus Forgetting Curve shows steep early decay that levels off over time, which spaced repetition counters."
           }
         ]
       };
@@ -957,7 +1139,7 @@ Memory consists of three structural stores:
       const el = (id) => document.getElementById(id);
 
       // =========================================================================
-      // 2. UTILITIES (TOAST, CLIPBOARD, MARKDOWN RENDERER)
+      // 2. UTILITIES (TOAST, CLIPBOARD, MARKDOWN & BOLD FORMATTER)
       // =========================================================================
       let toastTimer = null;
       function showToast(msg, type = "purple") {
@@ -967,7 +1149,7 @@ Memory consists of three structural stores:
         dot.className = "w-2 h-2 rounded-full " + (type === "error" ? "bg-crimson" : type === "success" ? "bg-emerald-400" : "bg-accentLight");
         toast.classList.remove("translate-y-20", "opacity-0");
         clearTimeout(toastTimer);
-        toastTimer = setTimeout(() => toast.classList.add("translate-y-20", "opacity-0"), 3000);
+        toastTimer = setTimeout(() => toast.classList.add("translate-y-20", "opacity-0"), 3400);
       }
 
       function copyToClipboard(text, label = "Copied to clipboard!") {
@@ -995,10 +1177,10 @@ Memory consists of three structural stores:
           .replace(/'/g, "&#039;");
       }
 
-      /**
-       * Safe, lightweight Markdown renderer supporting headings, bold, italic,
-       * inline code, fenced code blocks, bullet/numbered lists, and tables.
-       */
+      function formatReviewerBulletHtml(text) {
+        return escapeHtml(text).replace(/\*\*(.+?)\*\*/g, '<strong class="rev-key-term">$1</strong>');
+      }
+
       function renderMarkdown(md) {
         if (!md) return "";
         const codeBlocks = [];
@@ -1025,7 +1207,7 @@ Memory consists of three structural stores:
           html += "<table>";
           tableRows.forEach((row, rIdx) => {
             const cells = row.replace(/^\||\|$/g, "").split("|").map(c => inlineFormat(c.trim()));
-            if (rIdx === 1 && cells.every(c => /^[-:\s]+$/.test(c))) return; // skip separator row
+            if (rIdx === 1 && cells.every(c => /^[-:\s]+$/.test(c))) return;
             const tag = rIdx === 0 ? "th" : "td";
             html += "<tr>" + cells.map(c => `<${tag}>${c}</${tag}>`).join("") + "</tr>";
           });
@@ -1042,16 +1224,13 @@ Memory consists of three structural stores:
         };
 
         for (let i = 0; i < lines.length; i++) {
-          const line = lines[i];
-          const trimmed = line.trim();
+          const trimmed = lines[i].trim();
 
           if (/^@@CODEBLOCK_(\d+)@@$/.test(trimmed)) {
             closeLists(); flushTable();
-            const idx = parseInt(trimmed.match(/\d+/)[0], 10);
-            html += codeBlocks[idx];
+            html += codeBlocks[parseInt(trimmed.match(/\d+/)[0], 10)];
             continue;
           }
-
           if (trimmed.startsWith("|") && trimmed.endsWith("|")) {
             closeLists();
             inTable = true;
@@ -1060,28 +1239,13 @@ Memory consists of three structural stores:
           } else if (inTable) {
             flushTable();
           }
+          if (trimmed === "") { closeLists(); continue; }
+          if (/^---+$/.test(trimmed)) { closeLists(); html += "<hr>"; continue; }
 
-          if (trimmed === "") {
-            closeLists();
-            continue;
-          }
-
-          if (/^---+$/.test(trimmed)) {
-            closeLists();
-            html += "<hr>";
-            continue;
-          }
-
-          if (/^###\s+/.test(trimmed)) {
-            closeLists();
-            html += `<h3>${inlineFormat(trimmed.replace(/^###\s+/, ""))}</h3>`;
-          } else if (/^##\s+/.test(trimmed)) {
-            closeLists();
-            html += `<h2>${inlineFormat(trimmed.replace(/^##\s+/, ""))}</h2>`;
-          } else if (/^#\s+/.test(trimmed)) {
-            closeLists();
-            html += `<h1>${inlineFormat(trimmed.replace(/^#\s+/, ""))}</h1>`;
-          } else if (/^[-*•]\s+/.test(trimmed)) {
+          if (/^###\s+/.test(trimmed)) { closeLists(); html += `<h3>${inlineFormat(trimmed.replace(/^###\s+/, ""))}</h3>`; }
+          else if (/^##\s+/.test(trimmed)) { closeLists(); html += `<h2>${inlineFormat(trimmed.replace(/^##\s+/, ""))}</h2>`; }
+          else if (/^#\s+/.test(trimmed)) { closeLists(); html += `<h1>${inlineFormat(trimmed.replace(/^#\s+/, ""))}</h1>`; }
+          else if (/^[-*•]\s+/.test(trimmed)) {
             if (inOl) { html += "</ol>"; inOl = false; }
             if (!inUl) { html += "<ul>"; inUl = true; }
             html += `<li>${inlineFormat(trimmed.replace(/^[-*•]\s+/, ""))}</li>`;
@@ -1094,117 +1258,334 @@ Memory consists of three structural stores:
             html += `<p>${inlineFormat(trimmed)}</p>`;
           }
         }
-
         closeLists();
         flushTable();
         return html;
       }
 
       // =========================================================================
-      // 3. GEMINI API CLIENT (SUPPORTS AQ. & AIza KEYS VIA x-goog-api-key)
+      // 3. 3-PROVIDER AI ENGINE (GEMINI + OPENROUTER + GROQ) + AUTO-FALLBACK
       // =========================================================================
-      function getSavedApiKey() {
-        return (localStorage.getItem(API_KEY_STORAGE) || "").trim();
+      function loadConfig() {
+        try {
+          const saved = JSON.parse(localStorage.getItem(CONFIG_KEY) || "{}");
+          appConfig = {
+            activeProvider: saved.activeProvider || DEFAULT_CONFIG.activeProvider,
+            autoFallback: typeof saved.autoFallback === "boolean" ? saved.autoFallback : true,
+            keys: {
+              gemini: saved.keys?.gemini || DEFAULT_KEYS.gemini || "",
+              openrouter: saved.keys?.openrouter || DEFAULT_KEYS.openrouter || "",
+              groq: saved.keys?.groq || DEFAULT_KEYS.groq || "",
+              proxyUrl: saved.keys?.proxyUrl || DEFAULT_KEYS.proxyUrl || "",
+              proxyPin: saved.keys?.proxyPin || DEFAULT_KEYS.proxyPin || ""
+            },
+            models: {
+              gemini: saved.models?.gemini || DEFAULT_CONFIG.models.gemini,
+              openrouter: saved.models?.openrouter || DEFAULT_CONFIG.models.openrouter,
+              groq: saved.models?.groq || DEFAULT_CONFIG.models.groq,
+              groqVision: saved.models?.groqVision || DEFAULT_CONFIG.models.groqVision
+            }
+          };
+        } catch {
+          appConfig = JSON.parse(JSON.stringify(DEFAULT_CONFIG));
+        }
+        updateProviderUI();
       }
 
-      function getSavedModel() {
-        return (localStorage.getItem(MODEL_STORAGE) || "gemini-2.5-flash").trim();
+      function saveConfig() {
+        localStorage.setItem(CONFIG_KEY, JSON.stringify(appConfig));
+        updateProviderUI();
       }
 
-      function updateApiStatusUI() {
-        const key = getSavedApiKey();
-        const model = getSavedModel();
-        const isSet = key.length > 8;
-        const dotClass = isSet ? "bg-emerald-400" : "bg-amber-400";
-
-        el("sidebarApiDot").className = `w-2.5 h-2.5 rounded-full shrink-0 ${dotClass}`;
-        el("mobileApiDot").className = `w-2 h-2 rounded-full ${dotClass}`;
-        if (el("headerApiDot")) el("headerApiDot").className = `w-2 h-2 rounded-full ${dotClass}`;
-
-        el("sidebarApiLabel").textContent = isSet ? "API Key Connected" : "API Key Required";
-        el("sidebarModelLabel").textContent = model;
+      function isProviderConfigured(provider) {
+        if (appConfig.keys.proxyUrl && appConfig.keys.proxyUrl.trim().startsWith("http")) return true;
+        return Boolean((appConfig.keys[provider] || "").trim().length > 6);
       }
 
-      async function callGeminiAPI(payload, overrideKey = null, overrideModel = null, maxRetries = 3) {
-        const key = (overrideKey !== null ? overrideKey : getSavedApiKey()).trim();
-        const model = (overrideModel !== null ? overrideModel : getSavedModel()).trim();
+      function getActiveModelName(provider, isVision = false) {
+        if (provider === "groq") return isVision ? appConfig.models.groqVision : appConfig.models.groq;
+        return appConfig.models[provider];
+      }
 
-        if (!key) {
-          openApiModal();
-          throw new Error("Please enter your Google AI Studio API key in API Settings first.");
+      function updateProviderUI() {
+        const active = appConfig.activeProvider;
+        el("autoFallbackToggle").checked = appConfig.autoFallback;
+        el("sidebarActiveModelBadge").textContent = getActiveModelName(active);
+        el("mobileProviderLabel").textContent = PROVIDER_LABELS[active];
+
+        const activeConfigured = isProviderConfigured(active);
+        el("mobileApiDot").className = `w-2 h-2 rounded-full ${activeConfigured ? "bg-emerald-400" : "bg-amber-400"}`;
+
+        // Update status dots across sidebar, header, and modal
+        PROVIDER_ORDER.forEach(p => {
+          const ok = isProviderConfigured(p);
+          document.querySelectorAll(`.provider-dot-${p}`).forEach(dot => {
+            dot.className = `provider-dot-${p} w-1.5 h-1.5 rounded-full ${ok ? "bg-emerald-400" : "bg-gray-500"}`;
+          });
+        });
+
+        // Update sidebar switcher buttons
+        document.querySelectorAll(".provider-switch-btn").forEach(btn => {
+          const isAct = btn.dataset.provider === active;
+          btn.className = `provider-switch-btn flex flex-col items-center justify-center gap-1 py-2 px-1 rounded-xl border text-[11px] font-semibold transition ${
+            isAct
+              ? "bg-accent/20 border-accent text-white shadow-sm shadow-accent/20"
+              : "bg-charcoal border-borderDark text-gray-400 hover:text-white hover:border-gray-600"
+          }`;
+        });
+
+        // Update header switcher buttons
+        document.querySelectorAll(".header-provider-btn").forEach(btn => {
+          const isAct = btn.dataset.provider === active;
+          btn.className = `header-provider-btn px-2.5 py-1 rounded-lg text-[11px] font-semibold transition flex items-center gap-1.5 ${
+            isAct
+              ? "bg-accent text-white shadow-sm"
+              : "text-gray-400 hover:text-white hover:bg-obsidian"
+          }`;
+        });
+      }
+
+      // 1-Click Switcher Listeners
+      document.querySelectorAll(".provider-switch-btn, .header-provider-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          appConfig.activeProvider = btn.dataset.provider;
+          saveConfig();
+          showToast(`Switched AI Provider to ${PROVIDER_LABELS[appConfig.activeProvider]}`, "purple");
+        });
+      });
+
+      el("autoFallbackToggle").addEventListener("change", (e) => {
+        appConfig.autoFallback = e.target.checked;
+        saveConfig();
+        showToast(`Auto-Fallback ${appConfig.autoFallback ? "Enabled" : "Disabled"}`);
+      });
+
+      /**
+       * Unified request dispatcher for Gemini, OpenRouter, and Groq (direct or via Cloudflare Worker proxy).
+       * options: { systemPrompt, messages: [{role, text, images: [{mimeType, base64}]}], expectJson, jsonSchema, isVision, maxTokens }
+       */
+      async function callSingleProvider(provider, options, overrideConfig = null) {
+        const cfg = overrideConfig || appConfig;
+        const key = (cfg.keys[provider] || "").trim();
+        const proxyUrl = (cfg.keys.proxyUrl || "").trim().replace(/\/+$/, "");
+        const proxyPin = (cfg.keys.proxyPin || "").trim();
+        const model = provider === "groq"
+          ? (options.isVision ? cfg.models.groqVision : cfg.models.groq)
+          : cfg.models[provider];
+
+        if (!key && !proxyUrl) {
+          throw new Error(`No API key configured for ${PROVIDER_LABELS[provider]}.`);
         }
 
-        const url = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent`;
-        const headers = {
-          "Content-Type": "application/json",
-          "x-goog-api-key": key
-        };
+        let url = "";
+        let headers = { "Content-Type": "application/json" };
+        let body = {};
 
-        let delay = 1000;
-        for (let attempt = 0; attempt <= maxRetries; attempt++) {
+        if (proxyPin && proxyUrl) {
+          headers["X-App-Pin"] = proxyPin;
+        }
+
+        if (provider === "gemini") {
+          url = proxyUrl
+            ? `${proxyUrl}/gemini/${encodeURIComponent(model)}`
+            : `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent`;
+          if (key) headers["x-goog-api-key"] = key;
+
+          const contents = options.messages.map(m => {
+            const parts = [];
+            if (m.text) parts.push({ text: m.text });
+            if (m.images && m.images.length) {
+              m.images.forEach(img => parts.push({ inlineData: { mimeType: img.mimeType, data: img.base64 } }));
+            }
+            return { role: m.role === "assistant" ? "model" : "user", parts };
+          });
+
+          body = { contents };
+          if (options.systemPrompt) {
+            body.systemInstruction = { parts: [{ text: options.systemPrompt }] };
+          }
+          body.generationConfig = {
+            maxOutputTokens: options.maxTokens || 32768
+          };
+          if (options.expectJson) {
+            body.generationConfig.responseMimeType = "application/json";
+            if (options.jsonSchema) body.generationConfig.responseSchema = options.jsonSchema;
+          }
+        } else {
+          // OpenAI-compatible format for OpenRouter & Groq
+          if (provider === "openrouter") {
+            url = proxyUrl ? `${proxyUrl}/openrouter` : "https://openrouter.ai/api/v1/chat/completions";
+            if (key) headers["Authorization"] = `Bearer ${key}`;
+            headers["HTTP-Referer"] = window.location.origin || "https://giolamosa.github.io/Study_Tool/";
+            headers["X-Title"] = "StudyPulse AI";
+          } else {
+            url = proxyUrl ? `${proxyUrl}/groq` : "https://api.groq.com/openai/v1/chat/completions";
+            if (key) headers["Authorization"] = `Bearer ${key}`;
+          }
+
+          const oaiMessages = [];
+          if (options.systemPrompt) {
+            oaiMessages.push({ role: "system", content: options.systemPrompt });
+          }
+
+          options.messages.forEach(m => {
+            const role = m.role === "model" ? "assistant" : m.role;
+            if (m.images && m.images.length) {
+              const contentArr = [];
+              if (m.text) contentArr.push({ type: "text", text: m.text });
+              m.images.forEach(img => {
+                contentArr.push({
+                  type: "image_url",
+                  image_url: { url: `data:${img.mimeType};base64,${img.base64}` }
+                });
+              });
+              oaiMessages.push({ role, content: contentArr });
+            } else {
+              oaiMessages.push({ role, content: m.text || "" });
+            }
+          });
+
+          body = {
+            model,
+            messages: oaiMessages,
+            max_tokens: options.maxTokens || (provider === "groq" ? 4096 : 16384)
+          };
+          if (options.expectJson) {
+            body.response_format = { type: "json_object" };
+          }
+        }
+
+        const response = await fetch(url, {
+          method: "POST",
+          headers,
+          body: JSON.stringify(body)
+        });
+
+        if (!response.ok) {
+          let detail = "";
           try {
-            const response = await fetch(url, {
-              method: "POST",
-              headers,
-              body: JSON.stringify(payload)
-            });
+            const j = await response.json();
+            detail = j?.error?.message || JSON.stringify(j);
+          } catch {
+            detail = await response.text();
+          }
+          const err = new Error(`${PROVIDER_LABELS[provider]} (${response.status}): ${detail.slice(0, 180)}`);
+          err.status = response.status;
+          throw err;
+        }
 
-            if (response.ok) {
-              return await response.json();
-            }
+        const data = await response.json();
+        let text = "";
+        if (provider === "gemini") {
+          text = data?.candidates?.[0]?.content?.parts?.[0]?.text || "";
+        } else {
+          text = data?.choices?.[0]?.message?.content || "";
+        }
 
-            if ((response.status === 429 || response.status >= 500) && attempt < maxRetries) {
-              await new Promise((r) => setTimeout(r, delay));
-              delay *= 2;
-              continue;
-            }
+        if (!text) throw new Error(`${PROVIDER_LABELS[provider]} returned an empty response.`);
+        return { text, provider, model };
+      }
 
-            let detail = "";
-            try {
-              const errJson = await response.json();
-              detail = errJson?.error?.message || JSON.stringify(errJson);
-            } catch {
-              detail = await response.text();
-            }
+      /**
+       * Main AI entry point with automatic failover across configured providers.
+       */
+      async function callAI(options) {
+        const startProvider = appConfig.activeProvider;
+        let queue = [startProvider];
 
-            if (response.status === 403) {
-              throw new Error(`403 Permission Denied: ${detail}. Check that your key is valid and active in Google AI Studio.`);
+        if (appConfig.autoFallback) {
+          const rest = PROVIDER_ORDER.filter(p => p !== startProvider && isProviderConfigured(p));
+          queue = [startProvider, ...rest];
+        }
+
+        // If starting provider isn't configured, try any configured provider if fallback is ON
+        if (!isProviderConfigured(startProvider)) {
+          const configured = PROVIDER_ORDER.filter(p => isProviderConfigured(p));
+          if (configured.length === 0) {
+            openApiModal();
+            throw new Error("Please configure at least one API key (Gemini, OpenRouter, or Groq) in API Settings.");
+          }
+          if (appConfig.autoFallback) {
+            queue = configured;
+          } else {
+            openApiModal();
+            throw new Error(`No API key set for ${PROVIDER_LABELS[startProvider]}. Add one in API Settings or enable Auto-Fallback.`);
+          }
+        }
+
+        let lastError = null;
+        for (let i = 0; i < queue.length; i++) {
+          const p = queue[i];
+          try {
+            const result = await callSingleProvider(p, options);
+            if (p !== startProvider) {
+              showToast(`Auto-Fallback: ${PROVIDER_LABELS[p]} (${result.model}) took over!`, "success");
             }
-            if (response.status === 404) {
-              throw new Error(`404 Model Not Found ("${model}"): Try switching to gemini-2.5-flash in API Settings.`);
-            }
-            throw new Error(`API Error (${response.status}): ${detail.slice(0, 180)}`);
+            return result;
           } catch (err) {
-            if (attempt < maxRetries && err.name === "TypeError") {
-              await new Promise((r) => setTimeout(r, delay));
-              delay *= 2;
+            lastError = err;
+            const retryable = !err.status || [403, 429, 500, 502, 503, 504].includes(err.status);
+            if (appConfig.autoFallback && retryable && i < queue.length - 1) {
+              showToast(`${PROVIDER_LABELS[p]} unavailable — trying ${PROVIDER_LABELS[queue[i + 1]]}...`, "purple");
               continue;
             }
             throw err;
           }
         }
+        throw lastError || new Error("All configured AI providers failed.");
       }
 
-      // API Settings Modal Logic
-      function openApiModal() {
-        const key = getSavedApiKey();
-        const model = getSavedModel();
-        el("apiKeyInput").value = key;
-        el("apiKeyInput").type = "password";
-        el("toggleApiKeyVisBtn").textContent = "Show";
-
-        const presetModels = ["gemini-2.5-flash", "gemini-4-hydrogen", "gemini-3.5-flash-lite"];
-        if (presetModels.includes(model)) {
-          el("modelSelect").value = model;
-          el("customModelInput").classList.add("hidden");
-          el("customModelInput").value = "";
-        } else {
-          el("modelSelect").value = "custom";
-          el("customModelInput").classList.remove("hidden");
-          el("customModelInput").value = model;
+      function extractJsonFromText(raw) {
+        const cleaned = raw.trim().replace(/^```(?:json)?\s*/i, "").replace(/\s*```$/i, "").trim();
+        try {
+          return JSON.parse(cleaned);
+        } catch {
+          const match = cleaned.match(/\{[\s\S]*\}/);
+          if (match) return JSON.parse(match[0]);
+          throw new Error("Could not parse structured JSON from AI response.");
         }
+      }
 
-        el("apiTestResult").classList.add("hidden");
+      // =========================================================================
+      // 4. API SETTINGS MODAL LOGIC
+      // =========================================================================
+      function setSelectWithCustom(selectId, customInputId, value, presets) {
+        if (presets.includes(value)) {
+          el(selectId).value = value;
+          el(customInputId).classList.add("hidden");
+          el(customInputId).value = "";
+        } else {
+          el(selectId).value = "custom";
+          el(customInputId).classList.remove("hidden");
+          el(customInputId).value = value;
+        }
+      }
+
+      function getSelectWithCustom(selectId, customInputId, fallback) {
+        return el(selectId).value === "custom"
+          ? (el(customInputId).value.trim() || fallback)
+          : el(selectId).value;
+      }
+
+      function openApiModal() {
+        el("geminiKeyInput").value = appConfig.keys.gemini;
+        el("openrouterKeyInput").value = appConfig.keys.openrouter;
+        el("groqKeyInput").value = appConfig.keys.groq;
+        el("proxyUrlInput").value = appConfig.keys.proxyUrl;
+        el("proxyPinInput").value = appConfig.keys.proxyPin;
+
+        setSelectWithCustom("geminiModelSelect", "geminiCustomModelInput", appConfig.models.gemini, [
+          "gemini-3.8-flash", "gemini-4-hydrogen", "gemini-3.6-flash", "gemini-3.5-flash-lite", "gemini-3.1-flash-lite"
+        ]);
+        setSelectWithCustom("openrouterModelSelect", "openrouterCustomModelInput", appConfig.models.openrouter, [
+          "openrouter/free"
+        ]);
+        setSelectWithCustom("groqModelSelect", "groqCustomModelInput", appConfig.models.groq, [
+          "openai/gpt-oss-120b", "openai/gpt-oss-20b"
+        ]);
+        el("groqVisionModelSelect").value = appConfig.models.groqVision || "qwen/qwen3.8-27b";
+
+        PROVIDER_ORDER.forEach(p => el(`testResult-${p}`).classList.add("hidden"));
         el("apiSettingsModal").classList.remove("hidden");
         el("apiSettingsModal").classList.add("flex");
       }
@@ -1214,96 +1595,90 @@ Memory consists of three structural stores:
         el("apiSettingsModal").classList.remove("flex");
       }
 
-      function getModalSelectedModel() {
-        const sel = el("modelSelect").value;
-        if (sel === "custom") {
-          return el("customModelInput").value.trim() || "gemini-2.5-flash";
-        }
-        return sel;
-      }
-
       el("sidebarApiBtn").addEventListener("click", () => { closeMobileSidebar(); openApiModal(); });
       el("mobileApiBtn").addEventListener("click", openApiModal);
-      if (el("headerApiBtn")) el("headerApiBtn").addEventListener("click", openApiModal);
+      el("headerApiBtn").addEventListener("click", openApiModal);
       el("closeApiModalBtn").addEventListener("click", closeApiModal);
 
-      el("toggleApiKeyVisBtn").addEventListener("click", () => {
-        const inp = el("apiKeyInput");
-        if (inp.type === "password") {
-          inp.type = "text";
-          el("toggleApiKeyVisBtn").textContent = "Hide";
-        } else {
-          inp.type = "password";
-          el("toggleApiKeyVisBtn").textContent = "Show";
-        }
+      ["gemini", "openrouter", "groq"].forEach(p => {
+        el(`${p}ModelSelect`).addEventListener("change", (e) => {
+          el(`${p}CustomModelInput`).classList.toggle("hidden", e.target.value !== "custom");
+        });
       });
 
-      el("modelSelect").addEventListener("change", (e) => {
-        if (e.target.value === "custom") {
-          el("customModelInput").classList.remove("hidden");
-          el("customModelInput").focus();
-        } else {
-          el("customModelInput").classList.add("hidden");
-        }
+      let keysVisible = false;
+      el("toggleShowAllKeysBtn").addEventListener("click", () => {
+        keysVisible = !keysVisible;
+        ["geminiKeyInput", "openrouterKeyInput", "groqKeyInput", "proxyPinInput"].forEach(id => {
+          el(id).type = keysVisible ? "text" : "password";
+        });
+        el("toggleShowAllKeysBtn").textContent = keysVisible ? "Hide Keys" : "Show Keys";
       });
+
+      function readModalConfig() {
+        return {
+          activeProvider: appConfig.activeProvider,
+          autoFallback: appConfig.autoFallback,
+          keys: {
+            gemini: el("geminiKeyInput").value.trim(),
+            openrouter: el("openrouterKeyInput").value.trim(),
+            groq: el("groqKeyInput").value.trim(),
+            proxyUrl: el("proxyUrlInput").value.trim(),
+            proxyPin: el("proxyPinInput").value.trim()
+          },
+          models: {
+            gemini: getSelectWithCustom("geminiModelSelect", "geminiCustomModelInput", "gemini-3.8-flash"),
+            openrouter: getSelectWithCustom("openrouterModelSelect", "openrouterCustomModelInput", "openrouter/free"),
+            groq: getSelectWithCustom("groqModelSelect", "groqCustomModelInput", "openai/gpt-oss-120b"),
+            groqVision: el("groqVisionModelSelect").value || "qwen/qwen3.8-27b"
+          }
+        };
+      }
 
       el("saveApiSettingsBtn").addEventListener("click", () => {
-        const key = el("apiKeyInput").value.trim();
-        const model = getModalSelectedModel();
-        localStorage.setItem(API_KEY_STORAGE, key);
-        localStorage.setItem(MODEL_STORAGE, model);
-        updateApiStatusUI();
+        appConfig = readModalConfig();
+        saveConfig();
         closeApiModal();
-        showToast("API settings saved locally!", "success");
+        showToast("3-Provider API settings saved locally!", "success");
       });
 
-      el("clearApiKeyBtn").addEventListener("click", () => {
-        el("apiKeyInput").value = "";
-        localStorage.removeItem(API_KEY_STORAGE);
-        updateApiStatusUI();
-        showToast("API key cleared from browser");
+      el("clearAllKeysBtn").addEventListener("click", () => {
+        ["geminiKeyInput", "openrouterKeyInput", "groqKeyInput", "proxyUrlInput", "proxyPinInput"].forEach(id => (el(id).value = ""));
+        appConfig.keys = { ...DEFAULT_KEYS };
+        saveConfig();
+        showToast("All API keys cleared from browser");
       });
 
-      el("testConnectionBtn").addEventListener("click", async () => {
-        const testKey = el("apiKeyInput").value.trim();
-        const testModel = getModalSelectedModel();
-        const box = el("apiTestResult");
-
-        if (!testKey) {
-          box.className = "rounded-xl p-3 text-xs leading-relaxed border bg-crimson/10 border-crimson/30 text-red-300";
-          box.textContent = "Please paste an API key before testing.";
+      document.querySelectorAll(".test-provider-btn").forEach(btn => {
+        btn.addEventListener("click", async () => {
+          const p = btn.dataset.testProvider;
+          const tempCfg = readModalConfig();
+          const box = el(`testResult-${p}`);
+          btn.disabled = true;
+          btn.textContent = "Testing...";
+          box.className = "text-[11px] rounded-lg p-2.5 border bg-accent/10 border-accent/30 text-highlightPurple";
+          box.textContent = `Testing ${PROVIDER_LABELS[p]} (${tempCfg.models[p]})...`;
           box.classList.remove("hidden");
-          return;
-        }
 
-        const btn = el("testConnectionBtn");
-        btn.disabled = true;
-        btn.textContent = "Testing...";
-        box.className = "rounded-xl p-3 text-xs leading-relaxed border bg-accent/10 border-accent/30 text-accentLight";
-        box.textContent = `Sending ping to ${testModel} via x-goog-api-key...`;
-        box.classList.remove("hidden");
-
-        try {
-          const res = await callGeminiAPI(
-            { contents: [{ parts: [{ text: "Reply with exactly: OK" }] }] },
-            testKey,
-            testModel,
-            1
-          );
-          const reply = res?.candidates?.[0]?.content?.parts?.[0]?.text || "OK";
-          box.className = "rounded-xl p-3 text-xs leading-relaxed border bg-emerald-500/10 border-emerald-500/30 text-emerald-300";
-          box.textContent = `✓ Connected successfully to ${testModel}! Response: "${reply.trim()}"`;
-        } catch (err) {
-          box.className = "rounded-xl p-3 text-xs leading-relaxed border bg-crimson/10 border-crimson/30 text-red-300";
-          box.textContent = `✕ Connection failed: ${err.message}`;
-        } finally {
-          btn.disabled = false;
-          btn.textContent = "Test Connection";
-        }
+          try {
+            const res = await callSingleProvider(p, {
+              messages: [{ role: "user", text: "Reply with exactly: OK" }],
+              maxTokens: 20
+            }, tempCfg);
+            box.className = "text-[11px] rounded-lg p-2.5 border bg-emerald-500/10 border-emerald-500/30 text-emerald-300";
+            box.textContent = `✓ Connected to ${res.model}! Reply: "${res.text.trim().slice(0, 40)}"`;
+          } catch (err) {
+            box.className = "text-[11px] rounded-lg p-2.5 border bg-crimson/10 border-crimson/30 text-red-300";
+            box.textContent = `✕ Failed: ${err.message}`;
+          } finally {
+            btn.disabled = false;
+            btn.textContent = "Test";
+          }
+        });
       });
 
       // =========================================================================
-      // 4. DOCUMENT PROCESSING (PDF.JS, MAMMOTH.JS + JSZIP, DIRECT IMAGES, TXT)
+      // 5. DOCUMENT PROCESSING (PDF.JS, MAMMOTH.JS + JSZIP, IMAGES, TXT/MD)
       // =========================================================================
       function setDocProcessing(active, text = "Processing document...") {
         if (active) {
@@ -1324,11 +1699,8 @@ Memory consists of three structural stores:
           ? `Active context: ${text.length.toLocaleString()} chars${imgCount ? ` + ${selectedCount} selected image(s)` : ""}`
           : "Upload a document or paste notes above, then tell me what to do";
 
-        // Sync active set's sourceNotes in memory & storage
         const set = getActiveSet();
-        if (set) {
-          set.sourceNotes = text;
-        }
+        if (set) set.sourceNotes = text;
       }
 
       function renderUploadedFilesBar() {
@@ -1350,7 +1722,6 @@ Memory consists of three structural stores:
       function renderImageStrip() {
         const container = el("imageStripContainer");
         const strip = el("imageThumbnailsStrip");
-
         if (extractedImages.length === 0) {
           container.classList.add("hidden");
           strip.innerHTML = "";
@@ -1360,13 +1731,11 @@ Memory consists of three structural stores:
 
         container.classList.remove("hidden");
         strip.innerHTML = "";
-
         extractedImages.forEach((img) => {
           const card = document.createElement("div");
           card.className = `relative shrink-0 w-28 rounded-xl overflow-hidden border-2 cursor-pointer transition bg-charcoal ${
             img.selected ? "border-accent shadow-md shadow-accent/20" : "border-borderDark opacity-65 hover:opacity-100"
           }`;
-
           card.innerHTML = `
             <div class="h-20 bg-obsidian flex items-center justify-center overflow-hidden">
               <img src="${img.dataUrl}" alt="${escapeHtml(img.label)}" class="w-full h-full object-cover" />
@@ -1382,17 +1751,11 @@ Memory consists of three structural stores:
                 : ""
             }
           `;
-
-          card.addEventListener("click", () => {
-            img.selected = !img.selected;
-            renderImageStrip();
-          });
-
+          card.addEventListener("click", () => { img.selected = !img.selected; renderImageStrip(); });
           strip.appendChild(card);
         });
 
-        const allSelected = extractedImages.every(i => i.selected);
-        el("toggleSelectAllImagesBtn").textContent = allSelected ? "Deselect All" : "Select All";
+        el("toggleSelectAllImagesBtn").textContent = extractedImages.every(i => i.selected) ? "Deselect All" : "Select All";
         updateContextStatsUI();
       }
 
@@ -1421,22 +1784,18 @@ Memory consists of three structural stores:
               newlyAddedImages.push(...images);
             } else if (["png", "jpg", "jpeg", "webp"].includes(ext)) {
               setDocProcessing(true, `Loading Image: ${file.name}...`);
-              const imgObj = await processStandaloneImage(file);
-              newlyAddedImages.push(imgObj);
-            } else if (ext === "txt") {
+              newlyAddedImages.push(await processStandaloneImage(file));
+            } else if (["txt", "md"].includes(ext)) {
               const txt = await file.text();
-              if (txt.trim()) appendedText += `\n\n=== TXT: ${file.name} ===\n${txt.trim()}`;
+              if (txt.trim()) appendedText += `\n\n=== FILE: ${file.name} ===\n${txt.trim()}`;
             } else {
               showToast(`Unsupported file skipped: ${file.name}`, "error");
             }
           }
 
-          // Create or update active study set if needed
           if (!getActiveSet()) {
-            const baseTitle = files[0].name.replace(/\.[^/.]+$/, "");
-            createNewEmptySet(baseTitle);
+            createNewEmptySet(files[0].name.replace(/\.[^/.]+$/, ""));
           } else if (el("docContextTextarea").value.trim() === SAMPLE_NOTES.trim()) {
-            // Replace demo notes cleanly on first real upload
             el("docContextTextarea").value = "";
             const baseTitle = files[0].name.replace(/\.[^/.]+$/, "");
             el("docTitleInput").value = baseTitle;
@@ -1453,10 +1812,8 @@ Memory consists of three structural stores:
           updateActiveHeader();
           renderUploadedFilesBar();
           renderImageStrip();
-
           showToast(`Loaded ${files.length} file(s) & ${newlyAddedImages.length} image(s)!`, "success");
 
-          // Auto-scan if toggle is enabled and there are selected images
           if (el("autoScanToggle").checked && newlyAddedImages.some(i => i.selected)) {
             await runImageOCR(newlyAddedImages.filter(i => i.selected));
           }
@@ -1473,43 +1830,35 @@ Memory consists of three structural stores:
         const pdf = await pdfjsLib.getDocument({ data: arrayBuffer }).promise;
         let fullText = "";
         const images = [];
-        const maxPagesToRender = Math.min(pdf.numPages, 20); // cap rendering at 20 pages for browser smoothness
+        const maxPagesToRender = Math.min(pdf.numPages, 20);
 
         for (let p = 1; p <= pdf.numPages; p++) {
           setDocProcessing(true, `PDF "${file.name}" — Page ${p}/${pdf.numPages}...`);
           const page = await pdf.getPage(p);
           const content = await page.getTextContent();
           const pageText = content.items.map(it => it.str).join(" ").replace(/\s+/g, " ").trim();
+          if (pageText) fullText += `\n[Page ${p}]\n${pageText}\n`;
 
-          if (pageText) {
-            fullText += `\n[Page ${p}]\n${pageText}\n`;
-          }
-
-          // Render page thumbnail to JPEG base64
           if (p <= maxPagesToRender) {
             const viewport = page.getViewport({ scale: 1.25 });
             const canvas = document.createElement("canvas");
-            const ctx = canvas.getContext("2d");
             canvas.width = viewport.width;
             canvas.height = viewport.height;
-            await page.render({ canvasContext: ctx, viewport }).promise;
+            await page.render({ canvasContext: canvas.getContext("2d"), viewport }).promise;
             const dataUrl = canvas.toDataURL("image/jpeg", 0.78);
-            const base64 = dataUrl.split(",")[1];
             const looksScanned = pageText.length < 60;
-
             images.push({
               id: `pdf-${Date.now()}-${p}`,
               label: `${file.name.slice(0, 12)} p.${p}`,
               mimeType: "image/jpeg",
-              base64,
+              base64: dataUrl.split(",")[1],
               dataUrl,
-              selected: looksScanned, // auto-select scanned/image-heavy pages
+              selected: looksScanned,
               isScannedHint: looksScanned,
               ocrDone: false
             });
           }
         }
-
         return { text: fullText, images };
       }
 
@@ -1517,40 +1866,33 @@ Memory consists of three structural stores:
         const arrayBuffer = await file.arrayBuffer();
         let text = "";
         const images = [];
-
-        // 1. Extract text via Mammoth.js
         if (window.mammoth) {
           const result = await mammoth.extractRawText({ arrayBuffer });
           text = result.value || "";
         }
-
-        // 2. Extract embedded images from word/media/* via JSZip
         if (window.JSZip) {
           const zip = await JSZip.loadAsync(arrayBuffer);
           const mediaEntries = Object.keys(zip.files).filter(
             (path) => path.startsWith("word/media/") && /\.(png|jpe?g|webp|gif)$/i.test(path)
           );
-
           let idx = 1;
           for (const path of mediaEntries) {
             const ext = path.split(".").pop().toLowerCase();
             const mimeType = ext === "png" ? "image/png" : ext === "webp" ? "image/webp" : "image/jpeg";
             const base64 = await zip.files[path].async("base64");
-            const dataUrl = `data:${mimeType};base64,${base64}`;
             images.push({
               id: `docx-${Date.now()}-${idx}`,
               label: `DOCX img ${idx}`,
               mimeType,
               base64,
-              dataUrl,
-              selected: true, // auto-select embedded DOCX images
+              dataUrl: `data:${mimeType};base64,${base64}`,
+              selected: true,
               isScannedHint: true,
               ocrDone: false
             });
             idx++;
           }
         }
-
         return { text, images };
       }
 
@@ -1559,12 +1901,11 @@ Memory consists of three structural stores:
           const reader = new FileReader();
           reader.onload = () => {
             const dataUrl = reader.result;
-            const base64 = dataUrl.split(",")[1];
             resolve({
               id: `img-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`,
               label: file.name.slice(0, 16),
               mimeType: file.type || "image/jpeg",
-              base64,
+              base64: dataUrl.split(",")[1],
               dataUrl,
               selected: true,
               isScannedHint: true,
@@ -1576,7 +1917,7 @@ Memory consists of three structural stores:
         });
       }
 
-      // AI Vision OCR Scanner
+      // AI Vision OCR Scanner (Smart Pacing: 1-2 images/call for Groq, 4 for Gemini/OpenRouter)
       async function runImageOCR(targetImages = null) {
         const toScan = targetImages || extractedImages.filter(i => i.selected && !i.ocrDone);
         const finalBatch = toScan.length > 0 ? toScan : extractedImages.filter(i => i.selected);
@@ -1589,40 +1930,32 @@ Memory consists of three structural stores:
         const btn = el("scanImagesOcrBtn");
         btn.disabled = true;
         el("scanOcrBtnText").textContent = "Scanning with AI Vision...";
-        setDocProcessing(true, `Running Gemini Vision OCR on ${finalBatch.length} image(s)...`);
+        const batchSize = appConfig.activeProvider === "groq" ? 2 : 4;
 
         try {
-          // Process in batches of 4 images to keep payload reliable
-          const batchSize = 4;
           let extractedOcrAll = "";
-
           for (let i = 0; i < finalBatch.length; i += batchSize) {
             const chunk = finalBatch.slice(i, i + batchSize);
             setDocProcessing(true, `Scanning images ${i + 1}–${Math.min(i + batchSize, finalBatch.length)} of ${finalBatch.length}...`);
 
-            const parts = [
-              {
-                text: `Perform thorough OCR and visual extraction on these ${chunk.length} document image(s).
-Extract ALL readable text verbatim, preserve tables as clean Markdown tables, transcribe any formulas/equations, and describe diagram labels or charts clearly.
-Label each image section clearly using its title: ${chunk.map(c => c.label).join(", ")}.`
-              }
-            ];
-
-            chunk.forEach((img) => {
-              parts.push({
-                inlineData: {
-                  mimeType: img.mimeType,
-                  data: img.base64
-                }
-              });
+            const res = await callAI({
+              isVision: true,
+              messages: [{
+                role: "user",
+                text: `Perform thorough OCR and visual extraction on these ${chunk.length} document image(s). Extract ALL readable text verbatim, preserve tables as clean Markdown tables, transcribe formulas/equations, and describe diagram labels clearly. Label each image section: ${chunk.map(c => c.label).join(", ")}.`,
+                images: chunk.map(img => ({ mimeType: img.mimeType, base64: img.base64 }))
+              }]
             });
 
-            const res = await callGeminiAPI({ contents: [{ parts }] });
-            const ocrText = res?.candidates?.[0]?.content?.parts?.[0]?.text || "";
-            if (ocrText.trim()) {
-              extractedOcrAll += `\n\n=== AI VISION OCR (${chunk.map(c => c.label).join(", ")}) ===\n${ocrText.trim()}`;
+            if (res.text.trim()) {
+              extractedOcrAll += `\n\n=== AI VISION OCR (${chunk.map(c => c.label).join(", ")}) ===\n${res.text.trim()}`;
             }
             chunk.forEach((img) => (img.ocrDone = true));
+
+            // Cooldown for Groq 8,000 TPM safety
+            if (appConfig.activeProvider === "groq" && i + batchSize < finalBatch.length) {
+              await new Promise(r => setTimeout(r, 2500));
+            }
           }
 
           if (extractedOcrAll) {
@@ -1644,47 +1977,28 @@ Label each image section clearly using its title: ${chunk.map(c => c.label).join
       // Upload & Context Event Listeners
       const dropZone = el("dropZone");
       ["dragenter", "dragover"].forEach(evt => {
-        dropZone.addEventListener(evt, (e) => {
-          e.preventDefault();
-          dropZone.classList.add("border-accent", "bg-accent/10");
-        });
+        dropZone.addEventListener(evt, (e) => { e.preventDefault(); dropZone.classList.add("border-accent", "bg-accent/10"); });
       });
       ["dragleave", "drop"].forEach(evt => {
-        dropZone.addEventListener(evt, (e) => {
-          e.preventDefault();
-          dropZone.classList.remove("border-accent", "bg-accent/10");
-        });
+        dropZone.addEventListener(evt, (e) => { e.preventDefault(); dropZone.classList.remove("border-accent", "bg-accent/10"); });
       });
       dropZone.addEventListener("drop", (e) => handleFilesUpload(e.dataTransfer.files));
       el("fileInput").addEventListener("change", (e) => handleFilesUpload(e.target.files));
-
       el("toggleSelectAllImagesBtn").addEventListener("click", () => {
-        const allSelected = extractedImages.every(i => i.selected);
-        extractedImages.forEach(i => (i.selected = !allSelected));
+        const allSel = extractedImages.every(i => i.selected);
+        extractedImages.forEach(i => (i.selected = !allSel));
         renderImageStrip();
       });
-
       el("scanImagesOcrBtn").addEventListener("click", () => runImageOCR());
-
       el("toggleContextDrawerBtn").addEventListener("click", () => {
         el("contextDrawerBody").classList.toggle("hidden");
         el("contextDrawerChevron").classList.toggle("rotate-90");
       });
-
-      el("docContextTextarea").addEventListener("input", () => {
-        updateContextStatsUI();
-        saveState();
-      });
-
+      el("docContextTextarea").addEventListener("input", () => { updateContextStatsUI(); saveState(); });
       el("docTitleInput").addEventListener("input", (e) => {
         const set = getActiveSet();
-        if (set) {
-          set.title = e.target.value.trim() || "Untitled Study Set";
-          updateActiveHeader();
-          saveState();
-        }
+        if (set) { set.title = e.target.value.trim() || "Untitled Study Set"; updateActiveHeader(); saveState(); }
       });
-
       el("clearDocContextBtn").addEventListener("click", () => {
         el("docContextTextarea").value = "";
         extractedImages = [];
@@ -1694,15 +2008,11 @@ Label each image section clearly using its title: ${chunk.map(c => c.label).join
         saveState();
         showToast("Document context cleared");
       });
-
       el("loadSampleBtn").addEventListener("click", () => {
         el("docContextTextarea").value = SAMPLE_NOTES;
         el("docTitleInput").value = "Human Memory & Cognitive Processing";
         const set = getActiveSet();
-        if (set) {
-          set.title = "Human Memory & Cognitive Processing";
-          set.sourceNotes = SAMPLE_NOTES;
-        }
+        if (set) { set.title = "Human Memory & Cognitive Processing"; set.sourceNotes = SAMPLE_NOTES; }
         updateContextStatsUI();
         updateActiveHeader();
         saveState();
@@ -1710,7 +2020,7 @@ Label each image section clearly using its title: ${chunk.map(c => c.label).join
       });
 
       // =========================================================================
-      // 5. COMMAND-DRIVEN AI CHATBOX
+      // 6. COMMAND-DRIVEN AI CHATBOX
       // =========================================================================
       function resetChat() {
         chatHistory = [];
@@ -1720,12 +2030,13 @@ Label each image section clearly using its title: ${chunk.map(c => c.label).join
         appendChatMessage(
           "model",
           set && set.sourceNotes
-            ? `Ready! Your active document is **${set.title}**. Upload a PDF, Word file, or photo above—or tell me directly what you'd like me to do (summarize, quiz you, explain diagrams, or make a reviewer).`
-            : "Welcome to **StudyPulse AI**! Upload a PDF, Word document, or image above, and tell me what to do with it."
+            ? `Ready! Your active document is **${set.title}**. Upload a PDF, Word file, or photo above—or tell me what to do (summarize, generate up to 50 quiz items, build a full-text bolded reviewer, or explain diagrams).`
+            : "Welcome to **StudyPulse AI**! Upload a PDF, Word document, or image above, and tell me what to do with it.",
+          null
         );
       }
 
-      function appendChatMessage(role, rawText) {
+      function appendChatMessage(role, rawText, providerMeta = null) {
         const container = el("chatMessages");
         const wrapper = document.createElement("div");
         wrapper.className = `flex ${role === "user" ? "justify-end" : "justify-start"} animate-fade-in`;
@@ -1745,13 +2056,19 @@ Label each image section clearly using its title: ${chunk.map(c => c.label).join
           contentDiv.innerHTML = renderMarkdown(rawText);
 
           const footer = document.createElement("div");
-          footer.className = "flex items-center justify-end pt-1 border-t border-borderDark/60";
+          footer.className = "flex items-center justify-between gap-2 pt-1.5 border-t border-borderDark/60";
+
+          const badge = document.createElement("span");
+          badge.className = "text-[10px] text-gray-400 font-mono truncate";
+          badge.textContent = providerMeta ? `${PROVIDER_LABELS[providerMeta.provider]} · ${providerMeta.model}` : "StudyPulse AI";
+
           const copyBtn = document.createElement("button");
-          copyBtn.className = "text-[11px] text-gray-400 hover:text-white flex items-center gap-1 px-2 py-0.5 rounded hover:bg-charcoal transition";
+          copyBtn.className = "text-[11px] text-gray-400 hover:text-white flex items-center gap-1 px-2 py-0.5 rounded hover:bg-charcoal transition shrink-0";
           copyBtn.innerHTML = `<svg class="w-3 h-3" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" /></svg> Copy`;
           copyBtn.addEventListener("click", () => copyToClipboard(rawText, "Response copied!"));
-          footer.appendChild(copyBtn);
 
+          footer.appendChild(badge);
+          footer.appendChild(copyBtn);
           card.appendChild(contentDiv);
           card.appendChild(footer);
           wrapper.appendChild(card);
@@ -1776,39 +2093,39 @@ Label each image section clearly using its title: ${chunk.map(c => c.label).join
         try {
           const docText = (el("docContextTextarea").value || "").trim();
           const includeImgs = el("attachImagesInChatToggle").checked;
-          const selectedImgs = includeImgs ? extractedImages.filter(i => i.selected).slice(0, 4) : [];
+          const maxImgs = appConfig.activeProvider === "groq" ? 2 : 4;
+          const selectedImgs = includeImgs ? extractedImages.filter(i => i.selected).slice(0, maxImgs) : [];
+
+          const isReviewerAsk = /reviewer|full-text|bolded/i.test(trimmed);
+          const reviewerRule = isReviewerAsk
+            ? "\nSTRICT REVIEWER FORMAT: Preserve ALL original sentences verbatim (full-text style). Put Main Points as UNBULLETED headings, place every supporting sentence in bullet-point format (- ) underneath, and **bold** all key terms and main ideas."
+            : "";
 
           const systemPrompt = `You are StudyPulse AI, an expert academic assistant and document tutor.
-The user has uploaded or pasted study material below. Follow the user's exact instruction using the document context (and any attached images).
-Format responses cleanly in Markdown (use headings, bullet lists, bold key terms, and tables where helpful).
+Follow the user's exact instruction using the document context (and any attached images). Format responses cleanly in Markdown.${reviewerRule}
 
 --- ACTIVE DOCUMENT CONTEXT ---
 ${docText ? docText.slice(0, 28000) : "(No text extracted yet — rely on attached images or general knowledge.)"}`;
 
-          const userParts = [{ text: trimmed }];
-          selectedImgs.forEach(img => {
-            userParts.push({
-              inlineData: { mimeType: img.mimeType, data: img.base64 }
-            });
-          });
-
-          const contents = [
+          const messages = [
             ...chatHistory.slice(-8),
-            { role: "user", parts: userParts }
+            {
+              role: "user",
+              text: trimmed,
+              images: selectedImgs.map(i => ({ mimeType: i.mimeType, base64: i.base64 }))
+            }
           ];
 
-          const res = await callGeminiAPI({
-            systemInstruction: { parts: [{ text: systemPrompt }] },
-            contents
+          const res = await callAI({
+            systemPrompt,
+            messages,
+            isVision: selectedImgs.length > 0
           });
 
-          const reply = res?.candidates?.[0]?.content?.parts?.[0]?.text || "No response received.";
           typingEl.remove();
-          appendChatMessage("model", reply);
-
-          // Store text-only history to keep subsequent requests fast
-          chatHistory.push({ role: "user", parts: [{ text: trimmed }] });
-          chatHistory.push({ role: "model", parts: [{ text: reply }] });
+          appendChatMessage("model", res.text, { provider: res.provider, model: res.model });
+          chatHistory.push({ role: "user", text: trimmed });
+          chatHistory.push({ role: "assistant", text: res.text });
         } catch (err) {
           typingEl.remove();
           appendChatMessage("model", `**Error:** ${err.message}`);
@@ -1818,23 +2135,177 @@ ${docText ? docText.slice(0, 28000) : "(No text extracted yet — rely on attach
         }
       }
 
-      el("chatForm").addEventListener("submit", (e) => {
-        e.preventDefault();
-        sendChatCommand(el("chatInput").value);
-      });
-
-      document.querySelectorAll(".cmd-chip").forEach((chip) => {
-        chip.addEventListener("click", () => sendChatCommand(chip.textContent));
-      });
-
+      el("chatForm").addEventListener("submit", (e) => { e.preventDefault(); sendChatCommand(el("chatInput").value); });
+      document.querySelectorAll(".cmd-chip").forEach(chip => chip.addEventListener("click", () => sendChatCommand(chip.textContent)));
       el("clearChatBtn").addEventListener("click", resetChat);
 
       // =========================================================================
-      // 6. ONE-CLICK INTERACTIVE STUDY BUILDERS (QUIZ / FLASHCARDS / REVIEWER)
+      // 7. INTERACTIVE MODULE BUILDERS (UP TO 50 ITEMS + SMART PER-PROVIDER BATCHING)
       // =========================================================================
+      async function generateQuizBatched(docText, selectedImgs, focus, totalCount) {
+        const isGroq = appConfig.activeProvider === "groq";
+        const batchSizes = [];
+        if (isGroq) {
+          // Smart pacing for Groq 8,000 TPM cap: 10 items per batch
+          let rem = totalCount;
+          while (rem > 0) {
+            batchSizes.push(Math.min(10, rem));
+            rem -= 10;
+          }
+        } else if (totalCount > 25) {
+          // 2 clean batches for Gemini / OpenRouter up to 50 items
+          const first = Math.ceil(totalCount / 2);
+          batchSizes.push(first, totalCount - first);
+        } else {
+          batchSizes.push(totalCount);
+        }
+
+        const allQuestions = [];
+        let detectedTitle = "";
+
+        for (let b = 0; b < batchSizes.length; b++) {
+          const count = batchSizes[b];
+          setDocProcessing(true, `Generating Quiz Batch ${b + 1}/${batchSizes.length} (${count} questions)...`);
+          const avoidList = allQuestions.length
+            ? `\nDO NOT repeat or paraphrase any of these already-generated questions:\n${allQuestions.map((q, i) => `${i + 1}. ${q.question}`).join("\n")}`
+            : "";
+
+          const prompt = `Generate exactly ${count} multiple-choice quiz questions from the study material below. Focus: "${focus}".
+Return ONLY valid JSON with this exact structure:
+{"title":"Short Topic Title","quiz":[{"question":"...","options":["A","B","C","D"],"correctIndex":0,"explanation":"..."}]}
+Every question must have 4 options, a 0-based correctIndex (0-3), and a concise explanation.${avoidList}
+
+Study Material:
+${docText.slice(0, 26000)}`;
+
+          const res = await callAI({
+            expectJson: true,
+            isVision: selectedImgs.length > 0 && b === 0,
+            messages: [{
+              role: "user",
+              text: prompt,
+              images: b === 0 ? selectedImgs.map(i => ({ mimeType: i.mimeType, base64: i.base64 })) : []
+            }]
+          });
+
+          const parsed = extractJsonFromText(res.text);
+          if (parsed.title && !detectedTitle) detectedTitle = parsed.title;
+          (parsed.quiz || []).forEach(q => {
+            if (q && q.question && Array.isArray(q.options) && q.options.length >= 2) {
+              allQuestions.push({
+                question: q.question,
+                options: q.options.slice(0, 4),
+                correctIndex: Math.min(Math.max(0, Number(q.correctIndex) || 0), q.options.length - 1),
+                explanation: q.explanation || ""
+              });
+            }
+          });
+
+          if (isGroq && b < batchSizes.length - 1) {
+            setDocProcessing(true, `Pacing for Groq rate limit (2.5s cooldown)...`);
+            await new Promise(r => setTimeout(r, 2500));
+          }
+        }
+
+        return { title: detectedTitle, quiz: allQuestions.slice(0, totalCount) };
+      }
+
+      async function generateFlashcardsBatched(docText, selectedImgs, focus, totalCount) {
+        const isGroq = appConfig.activeProvider === "groq";
+        const batchSizes = [];
+        if (isGroq) {
+          let rem = totalCount;
+          while (rem > 0) {
+            batchSizes.push(Math.min(10, rem));
+            rem -= 10;
+          }
+        } else if (totalCount > 25) {
+          const first = Math.ceil(totalCount / 2);
+          batchSizes.push(first, totalCount - first);
+        } else {
+          batchSizes.push(totalCount);
+        }
+
+        const allCards = [];
+        let detectedTitle = "";
+
+        for (let b = 0; b < batchSizes.length; b++) {
+          const count = batchSizes[b];
+          setDocProcessing(true, `Generating Flashcards Batch ${b + 1}/${batchSizes.length} (${count} cards)...`);
+          const avoidList = allCards.length
+            ? `\nDO NOT repeat these already-generated flashcard fronts:\n${allCards.map((c, i) => `${i + 1}. ${c.front}`).join("\n")}`
+            : "";
+
+          const prompt = `Generate exactly ${count} high-yield active-recall flashcards from the study material below. Focus: "${focus}".
+Return ONLY valid JSON with this exact structure:
+{"title":"Short Topic Title","flashcards":[{"front":"Concise question or term","back":"Clear, accurate answer"}]}${avoidList}
+
+Study Material:
+${docText.slice(0, 26000)}`;
+
+          const res = await callAI({
+            expectJson: true,
+            isVision: selectedImgs.length > 0 && b === 0,
+            messages: [{
+              role: "user",
+              text: prompt,
+              images: b === 0 ? selectedImgs.map(i => ({ mimeType: i.mimeType, base64: i.base64 })) : []
+            }]
+          });
+
+          const parsed = extractJsonFromText(res.text);
+          if (parsed.title && !detectedTitle) detectedTitle = parsed.title;
+          (parsed.flashcards || []).forEach(c => {
+            if (c && c.front && c.back) {
+              allCards.push({ front: c.front, back: c.back, status: "new" });
+            }
+          });
+
+          if (isGroq && b < batchSizes.length - 1) {
+            setDocProcessing(true, `Pacing for Groq rate limit (2.5s cooldown)...`);
+            await new Promise(r => setTimeout(r, 2500));
+          }
+        }
+
+        return { title: detectedTitle, flashcards: allCards.slice(0, totalCount) };
+      }
+
+      async function generateFullTextReviewer(docText, selectedImgs) {
+        setDocProcessing(true, `Building Full-Text Bolded & Bulleted Study Guide Reviewer...`);
+        const prompt = `Convert the study material below into a STRICT Full-Text Bolded & Bulleted Study Guide Reviewer.
+CRITICAL RULES:
+1. Full-text style: Preserve ALL original sentences verbatim (do NOT summarize away or omit original sentences).
+2. Group them under clear Main Points (headings). Main Points will be rendered UNBULLETED.
+3. Place EVERY supporting original sentence as its own item in the "bullets" array.
+4. Wrap key terms, definitions, laws, dates, and main ideas inside each bullet with **double asterisks** so they render bolded.
+
+Return ONLY valid JSON with this exact structure:
+{"title":"Short Topic Title","reviewerSections":[{"mainPoint":"Unbulleted Main Point Heading","bullets":["Original sentence with **key terms** and **main ideas** bolded."]}]}
+
+Study Material:
+${docText.slice(0, 26000)}`;
+
+        const res = await callAI({
+          expectJson: true,
+          isVision: selectedImgs.length > 0,
+          messages: [{
+            role: "user",
+            text: prompt,
+            images: selectedImgs.map(i => ({ mimeType: i.mimeType, base64: i.base64 }))
+          }]
+        });
+
+        const parsed = extractJsonFromText(res.text);
+        return {
+          title: parsed.title || "",
+          reviewerSections: Array.isArray(parsed.reviewerSections) ? parsed.reviewerSections : []
+        };
+      }
+
       async function buildInteractiveModule(targetType) {
         const docText = (el("docContextTextarea").value || "").trim();
-        const selectedImgs = extractedImages.filter(i => i.selected).slice(0, 4);
+        const maxImgs = appConfig.activeProvider === "groq" ? 2 : 4;
+        const selectedImgs = extractedImages.filter(i => i.selected).slice(0, maxImgs);
 
         if (docText.length < 20 && selectedImgs.length === 0) {
           showToast("Upload a document, scan images, or paste notes first.", "error");
@@ -1843,148 +2314,59 @@ ${docText ? docText.slice(0, 28000) : "(No text extracted yet — rely on attach
 
         const focus = el("studyFocusSelect").value;
         const count = parseInt(el("itemCountSelect").value, 10);
-        setDocProcessing(true, `Building ${targetType.toUpperCase()} (${focus}) with Gemini...`);
 
         try {
-          let schema = {};
-          let prompt = "";
-
-          if (targetType === "quiz") {
-            prompt = `Generate a ${count}-question multiple-choice quiz from the study material below. Focus: "${focus}". Each question must have 4 options, a valid 0-based correctIndex, and a concise explanation.`;
-            schema = {
-              type: "OBJECT",
-              properties: {
-                title: { type: "STRING" },
-                quiz: {
-                  type: "ARRAY",
-                  items: {
-                    type: "OBJECT",
-                    properties: {
-                      question: { type: "STRING" },
-                      options: { type: "ARRAY", items: { type: "STRING" } },
-                      correctIndex: { type: "INTEGER" },
-                      explanation: { type: "STRING" }
-                    },
-                    required: ["question", "options", "correctIndex", "explanation"]
-                  }
-                }
-              },
-              required: ["title", "quiz"]
-            };
-          } else if (targetType === "flashcards") {
-            prompt = `Generate ${count} high-yield active-recall flashcards from the study material below. Focus: "${focus}". Front should be a concise question/term; back should be a clear answer.`;
-            schema = {
-              type: "OBJECT",
-              properties: {
-                title: { type: "STRING" },
-                flashcards: {
-                  type: "ARRAY",
-                  items: {
-                    type: "OBJECT",
-                    properties: {
-                      front: { type: "STRING" },
-                      back: { type: "STRING" }
-                    },
-                    required: ["front", "back"]
-                  }
-                }
-              },
-              required: ["title", "flashcards"]
-            };
-          } else {
-            prompt = `Build a comprehensive study reviewer from the material below. Focus: "${focus}". Include an executive summary, a structured outline with headings & bullet points, and a glossary of key terms.`;
-            schema = {
-              type: "OBJECT",
-              properties: {
-                title: { type: "STRING" },
-                summary: { type: "STRING" },
-                outline: {
-                  type: "ARRAY",
-                  items: {
-                    type: "OBJECT",
-                    properties: {
-                      heading: { type: "STRING" },
-                      points: { type: "ARRAY", items: { type: "STRING" } }
-                    },
-                    required: ["heading", "points"]
-                  }
-                },
-                glossary: {
-                  type: "ARRAY",
-                  items: {
-                    type: "OBJECT",
-                    properties: {
-                      term: { type: "STRING" },
-                      definition: { type: "STRING" }
-                    },
-                    required: ["term", "definition"]
-                  }
-                }
-              },
-              required: ["title", "summary", "outline", "glossary"]
-            };
-          }
-
-          const parts = [{ text: `${prompt}\n\nStudy Material:\n${docText.slice(0, 28000)}` }];
-          selectedImgs.forEach(img => {
-            parts.push({ inlineData: { mimeType: img.mimeType, data: img.base64 } });
-          });
-
-          const res = await callGeminiAPI({
-            contents: [{ parts }],
-            generationConfig: {
-              responseMimeType: "application/json",
-              responseSchema: schema
-            }
-          });
-
-          const rawJson = res?.candidates?.[0]?.content?.parts?.[0]?.text;
-          if (!rawJson) throw new Error("Empty response from Gemini.");
-          const parsed = JSON.parse(rawJson);
-
           let set = getActiveSet();
-          if (!set) {
-            set = createNewEmptySet(parsed.title || "Untitled Study Set");
-          }
-          if (parsed.title && (!set.title || set.title === "New Document Study Set")) {
-            set.title = parsed.title;
-            el("docTitleInput").value = set.title;
-          }
+          if (!set) set = createNewEmptySet("New Document Study Set");
           set.focus = focus;
           set.sourceNotes = docText;
 
-          if (targetType === "quiz") {
-            set.quiz = (parsed.quiz || []).map(q => ({
-              question: q.question,
-              options: q.options || [],
-              correctIndex: Math.min(Math.max(0, q.correctIndex || 0), (q.options?.length || 1) - 1),
-              explanation: q.explanation || ""
-            }));
+          if (targetType === "complete") {
+            const rev = await generateFullTextReviewer(docText, selectedImgs);
+            const qz = await generateQuizBatched(docText, selectedImgs, focus, count);
+            const fc = await generateFlashcardsBatched(docText, selectedImgs, focus, count);
+            if (rev.title && (!set.title || set.title === "New Document Study Set")) set.title = rev.title;
+            set.reviewerSections = rev.reviewerSections;
+            set.quiz = qz.quiz;
+            set.flashcards = fc.flashcards;
+            el("docTitleInput").value = set.title;
+            saveState();
+            updateActiveHeader();
+            initQuiz(false);
+            initFlashcards();
+            renderReviewer();
+            switchTab("reviewer");
+            showToast(`Built Complete Study Set (${set.quiz.length} Qs, ${set.flashcards.length} Cards, Full-Text Reviewer)!`, "success");
+          } else if (targetType === "quiz") {
+            const qz = await generateQuizBatched(docText, selectedImgs, focus, count);
+            if (qz.title && (!set.title || set.title === "New Document Study Set")) set.title = qz.title;
+            set.quiz = qz.quiz;
+            el("docTitleInput").value = set.title;
             saveState();
             updateActiveHeader();
             initQuiz(false);
             switchTab("quiz");
             showToast(`Built ${set.quiz.length}-question quiz!`, "success");
           } else if (targetType === "flashcards") {
-            set.flashcards = (parsed.flashcards || []).map(c => ({
-              front: c.front,
-              back: c.back,
-              status: "new"
-            }));
+            const fc = await generateFlashcardsBatched(docText, selectedImgs, focus, count);
+            if (fc.title && (!set.title || set.title === "New Document Study Set")) set.title = fc.title;
+            set.flashcards = fc.flashcards;
+            el("docTitleInput").value = set.title;
             saveState();
             updateActiveHeader();
             initFlashcards();
             switchTab("flashcards");
             showToast(`Built ${set.flashcards.length} flashcards!`, "success");
           } else {
-            set.summary = parsed.summary || "";
-            set.outline = parsed.outline || [];
-            set.glossary = parsed.glossary || [];
+            const rev = await generateFullTextReviewer(docText, selectedImgs);
+            if (rev.title && (!set.title || set.title === "New Document Study Set")) set.title = rev.title;
+            set.reviewerSections = rev.reviewerSections;
+            el("docTitleInput").value = set.title;
             saveState();
             updateActiveHeader();
             renderReviewer();
             switchTab("reviewer");
-            showToast("Built AI Reviewer & Glossary!", "success");
+            showToast("Built Full-Text Bolded & Bulleted Reviewer!", "success");
           }
         } catch (err) {
           showToast(err.message || "Generation failed", "error");
@@ -1993,6 +2375,7 @@ ${docText ? docText.slice(0, 28000) : "(No text extracted yet — rely on attach
         }
       }
 
+      el("buildCompleteSetBtn").addEventListener("click", () => buildInteractiveModule("complete"));
       el("buildQuizFromDocBtn").addEventListener("click", () => buildInteractiveModule("quiz"));
       el("buildFcFromDocBtn").addEventListener("click", () => buildInteractiveModule("flashcards"));
       el("buildRevFromDocBtn").addEventListener("click", () => buildInteractiveModule("reviewer"));
@@ -2001,7 +2384,7 @@ ${docText ? docText.slice(0, 28000) : "(No text extracted yet — rely on attach
       el("revTabGenerateBtn").addEventListener("click", () => buildInteractiveModule("reviewer"));
 
       // =========================================================================
-      // 7. PERSISTENCE, SIDEBAR & NAVIGATION
+      // 8. PERSISTENCE, SIDEBAR & NAVIGATION
       // =========================================================================
       function createNewEmptySet(title = "New Document Study Set") {
         const newSet = {
@@ -2011,9 +2394,7 @@ ${docText ? docText.slice(0, 28000) : "(No text extracted yet — rely on attach
           createdAt: Date.now(),
           sourceNotes: "",
           bestScore: null,
-          summary: "",
-          outline: [],
-          glossary: [],
+          reviewerSections: [],
           flashcards: [],
           quiz: []
         };
@@ -2024,6 +2405,7 @@ ${docText ? docText.slice(0, 28000) : "(No text extracted yet — rely on attach
       }
 
       function loadState() {
+        loadConfig();
         try {
           const raw = localStorage.getItem(SETS_KEY);
           if (raw) {
@@ -2052,14 +2434,8 @@ ${docText ? docText.slice(0, 28000) : "(No text extracted yet — rely on attach
           el("statStreak").textContent = "1";
         }
 
-        updateApiStatusUI();
-        if (studySets.length > 0) {
-          selectStudySet(studySets[0].id);
-        } else {
-          renderSidebar();
-          updateActiveHeader();
-          resetChat();
-        }
+        if (studySets.length > 0) selectStudySet(studySets[0].id);
+        else { renderSidebar(); updateActiveHeader(); resetChat(); }
       }
 
       function saveState() {
@@ -2149,7 +2525,7 @@ ${docText ? docText.slice(0, 28000) : "(No text extracted yet — rely on attach
           el("activeSetTitle").textContent = set.title;
           el("activeSetModeBadge").textContent = set.focus || "General";
           el("activeSetModeBadge").classList.remove("hidden");
-          el("activeSetSubtitle").textContent = `${(set.quiz || []).length} Quiz Qs · ${(set.flashcards || []).length} Flashcards · ${(set.glossary || []).length} Terms`;
+          el("activeSetSubtitle").textContent = `${(set.quiz || []).length} Quiz Qs · ${(set.flashcards || []).length} Flashcards · ${(set.reviewerSections || []).length} Reviewer Sections`;
           el("tabQuizBadge").textContent = (set.quiz || []).length;
           el("tabFcBadge").textContent = (set.flashcards || []).length;
         } else {
@@ -2165,7 +2541,6 @@ ${docText ? docText.slice(0, 28000) : "(No text extracted yet — rely on attach
         currentTab = tabName;
         document.querySelectorAll(".tab-panel").forEach(p => p.classList.add("hidden"));
         el(`panel-${tabName}`).classList.remove("hidden");
-
         document.querySelectorAll(".tab-btn").forEach(btn => {
           const active = btn.dataset.tab === tabName;
           btn.className = `tab-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-medium whitespace-nowrap transition flex items-center gap-1.5 ${
@@ -2174,18 +2549,10 @@ ${docText ? docText.slice(0, 28000) : "(No text extracted yet — rely on attach
         });
       }
 
-      document.querySelectorAll(".tab-btn").forEach(btn => {
-        btn.addEventListener("click", () => switchTab(btn.dataset.tab));
-      });
+      document.querySelectorAll(".tab-btn").forEach(btn => btn.addEventListener("click", () => switchTab(btn.dataset.tab)));
 
-      function openMobileSidebar() {
-        el("sidebar").classList.remove("-translate-x-full");
-        el("sidebarBackdrop").classList.remove("hidden");
-      }
-      function closeMobileSidebar() {
-        el("sidebar").classList.add("-translate-x-full");
-        el("sidebarBackdrop").classList.add("hidden");
-      }
+      function openMobileSidebar() { el("sidebar").classList.remove("-translate-x-full"); el("sidebarBackdrop").classList.remove("hidden"); }
+      function closeMobileSidebar() { el("sidebar").classList.add("-translate-x-full"); el("sidebarBackdrop").classList.add("hidden"); }
       el("mobileMenuBtn").addEventListener("click", openMobileSidebar);
       el("closeSidebarBtn").addEventListener("click", closeMobileSidebar);
       el("sidebarBackdrop").addEventListener("click", closeMobileSidebar);
@@ -2199,7 +2566,7 @@ ${docText ? docText.slice(0, 28000) : "(No text extracted yet — rely on attach
       });
 
       // =========================================================================
-      // 8. PRACTICE QUIZ ENGINE
+      // 9. PRACTICE QUIZ ENGINE (UP TO 50 QUESTIONS + NAVIGATOR GRID)
       // =========================================================================
       function initQuiz(retryMissedOnly = false) {
         const set = getActiveSet();
@@ -2223,24 +2590,54 @@ ${docText ? docText.slice(0, 28000) : "(No text extracted yet — rely on attach
           el("quizModeTag").classList.add("hidden");
         }
 
+        quizAnswers = new Array(quizQuestions.length).fill(null);
         quizIndex = 0;
-        quizScore = 0;
         quizMissedIndices = [];
-        quizAnswered = false;
+        renderQuizNavigator();
         renderQuizQuestion();
+      }
+
+      function renderQuizNavigator() {
+        const grid = el("quizNavigatorGrid");
+        grid.innerHTML = "";
+        quizQuestions.forEach((_, idx) => {
+          const ans = quizAnswers[idx];
+          const isCurrent = idx === quizIndex;
+          const btn = document.createElement("button");
+          let cls = "bg-obsidian border-borderDark text-gray-400 hover:border-accent/60 hover:text-white";
+          if (ans) {
+            cls = ans.isCorrect
+              ? "bg-emerald-500/20 border-emerald-500/70 text-emerald-300"
+              : "bg-crimson/20 border-crimson/70 text-red-300";
+          }
+          if (isCurrent) {
+            cls += " ring-2 ring-accent ring-offset-1 ring-offset-charcoal font-bold";
+          }
+          btn.className = `h-8 rounded-lg border text-xs transition flex items-center justify-center ${cls}`;
+          btn.textContent = idx + 1;
+          btn.addEventListener("click", () => {
+            quizIndex = idx;
+            renderQuizNavigator();
+            renderQuizQuestion();
+          });
+          grid.appendChild(btn);
+        });
+
+        const answeredCount = quizAnswers.filter(Boolean).length;
+        const correctCount = quizAnswers.filter(a => a && a.isCorrect).length;
+        el("quizLiveScore").textContent = `${correctCount}/${answeredCount}`;
+        el("quizLiveAccuracy").textContent = answeredCount ? `${Math.round((correctCount / answeredCount) * 100)}%` : "—";
+        el("quizProgressBar").style.width = `${(answeredCount / Math.max(1, quizQuestions.length)) * 100}%`;
       }
 
       function renderQuizQuestion() {
         const q = quizQuestions[quizIndex];
-        const total = quizQuestions.length;
-        quizAnswered = false;
-
-        el("quizProgressText").textContent = `Question ${quizIndex + 1} of ${total}`;
-        el("quizLiveScore").textContent = quizScore;
-        el("quizProgressBar").style.width = `${((quizIndex + 1) / total) * 100}%`;
+        const existingAns = quizAnswers[quizIndex];
+        el("quizProgressText").textContent = `Question ${quizIndex + 1} of ${quizQuestions.length}`;
         el("quizQuestionText").textContent = q.question;
-        el("quizExplanationBox").classList.add("hidden");
-        el("quizNextBtn").classList.add("hidden");
+        el("quizPrevBtn").disabled = quizIndex === 0;
+        el("quizPrevBtn").classList.toggle("opacity-40", quizIndex === 0);
+        el("quizNextBtnText").textContent = quizIndex + 1 === quizQuestions.length ? "View Results" : "Next Question";
 
         const optionsList = el("quizOptionsList");
         optionsList.innerHTML = "";
@@ -2248,7 +2645,20 @@ ${docText ? docText.slice(0, 28000) : "(No text extracted yet — rely on attach
 
         q.options.forEach((optText, idx) => {
           const btn = document.createElement("button");
-          btn.className = "w-full text-left p-4 rounded-xl bg-obsidian hover:bg-charcoalHover border border-borderDark hover:border-accent/50 transition flex items-start gap-3.5 text-sm text-gray-200";
+          btn.className = "w-full text-left p-4 rounded-xl bg-obsidian border border-borderDark transition flex items-start gap-3.5 text-sm text-gray-200";
+          if (!existingAns) {
+            btn.classList.add("hover:bg-charcoalHover", "hover:border-accent/50");
+          } else {
+            btn.disabled = true;
+            if (idx === q.correctIndex) {
+              btn.classList.add("bg-emerald-500/15", "border-emerald-500/60", "text-emerald-200");
+            } else if (idx === existingAns.selectedIdx && !existingAns.isCorrect) {
+              btn.classList.add("bg-crimson/15", "border-crimson/60", "text-red-200");
+            } else {
+              btn.classList.add("opacity-50");
+            }
+          }
+
           btn.innerHTML = `
             <span class="w-6 h-6 rounded-lg bg-charcoal border border-borderDark flex items-center justify-center text-xs font-bold text-gray-400 shrink-0">${letters[idx] || idx + 1}</span>
             <span class="leading-relaxed">${escapeHtml(optText)}</span>
@@ -2256,67 +2666,58 @@ ${docText ? docText.slice(0, 28000) : "(No text extracted yet — rely on attach
           btn.addEventListener("click", () => handleQuizAnswer(idx));
           optionsList.appendChild(btn);
         });
+
+        if (existingAns) {
+          el("quizFeedbackLabel").innerHTML = existingAns.isCorrect
+            ? `<span class="text-emerald-400">✓ Correct Answer</span>`
+            : `<span class="text-crimson">✕ Incorrect</span>`;
+          el("quizExplanationText").textContent = q.explanation || "Review the highlighted correct option above.";
+          el("quizExplanationBox").classList.remove("hidden");
+        } else {
+          el("quizExplanationBox").classList.add("hidden");
+        }
       }
 
       function handleQuizAnswer(selectedIdx) {
-        if (quizAnswered) return;
-        quizAnswered = true;
-
+        if (quizAnswers[quizIndex]) return;
         const q = quizQuestions[quizIndex];
         const isCorrect = selectedIdx === q.correctIndex;
-        const buttons = el("quizOptionsList").querySelectorAll("button");
+        quizAnswers[quizIndex] = { selectedIdx, isCorrect };
 
-        buttons.forEach((btn, idx) => {
-          btn.disabled = true;
-          btn.classList.remove("hover:bg-charcoalHover", "hover:border-accent/50");
-          if (idx === q.correctIndex) {
-            btn.classList.add("bg-emerald-500/15", "border-emerald-500/60", "text-emerald-200");
-          } else if (idx === selectedIdx && !isCorrect) {
-            btn.classList.add("bg-crimson/15", "border-crimson/60", "text-red-200");
-          } else {
-            btn.classList.add("opacity-50");
-          }
-        });
-
-        if (isCorrect) {
-          quizScore++;
-          el("quizLiveScore").textContent = quizScore;
-          el("quizFeedbackLabel").innerHTML = `<span class="text-emerald-400">✓ Correct Answer</span>`;
-        } else {
+        if (!isCorrect) {
           const set = getActiveSet();
           const origIdx = set.quiz.indexOf(q);
           if (origIdx !== -1 && !quizMissedIndices.includes(origIdx)) quizMissedIndices.push(origIdx);
-          el("quizFeedbackLabel").innerHTML = `<span class="text-crimson">✕ Incorrect</span>`;
         }
 
-        el("quizExplanationText").textContent = q.explanation || "Review the highlighted correct option above.";
-        el("quizExplanationBox").classList.remove("hidden");
-        el("quizNextBtnText").textContent = quizIndex + 1 === quizQuestions.length ? "View Results" : "Next Question";
-        el("quizNextBtn").classList.remove("hidden");
+        renderQuizNavigator();
+        renderQuizQuestion();
       }
 
-      el("quizNextBtn").addEventListener("click", () => {
-        if (quizIndex + 1 < quizQuestions.length) {
-          quizIndex++;
-          renderQuizQuestion();
-        } else {
-          showQuizSummary();
-        }
+      el("quizPrevBtn").addEventListener("click", () => {
+        if (quizIndex > 0) { quizIndex--; renderQuizNavigator(); renderQuizQuestion(); }
       });
+      el("quizNextBtn").addEventListener("click", () => {
+        if (quizIndex + 1 < quizQuestions.length) { quizIndex++; renderQuizNavigator(); renderQuizQuestion(); }
+        else showQuizSummary();
+      });
+      el("quizFinishEarlyBtn").addEventListener("click", showQuizSummary);
 
       function showQuizSummary() {
         el("quizQuestionCard").classList.add("hidden");
         el("quizSummaryCard").classList.remove("hidden");
         const total = quizQuestions.length;
-        const pct = Math.round((quizScore / total) * 100);
+        const correct = quizAnswers.filter(a => a && a.isCorrect).length;
+        const missed = total - correct;
+        const pct = Math.round((correct / total) * 100);
 
         el("summaryScorePct").textContent = `${pct}%`;
-        el("summaryCorrect").textContent = quizScore;
-        el("summaryMissed").textContent = total - quizScore;
+        el("summaryCorrect").textContent = correct;
+        el("summaryMissed").textContent = missed;
         el("quizSummarySubtitle").textContent =
           pct >= 80 ? "Strong mastery! Keep it up." :
           pct >= 60 ? "Good progress! Retry the missed items to lock them in." :
-          "Good warm-up! Review your flashcards and retry missed questions.";
+          "Good warm-up! Review your study guide and retry missed questions.";
 
         el("retryMissedBtn").classList.toggle("hidden", quizMissedIndices.length === 0);
 
@@ -2334,7 +2735,7 @@ ${docText ? docText.slice(0, 28000) : "(No text extracted yet — rely on attach
       el("retryMissedBtn").addEventListener("click", () => initQuiz(true));
 
       // =========================================================================
-      // 9. 3D SPACED-REPETITION FLASHCARDS
+      // 10. 3D SPACED-REPETITION FLASHCARDS
       // =========================================================================
       function initFlashcards() {
         const set = getActiveSet();
@@ -2343,7 +2744,6 @@ ${docText ? docText.slice(0, 28000) : "(No text extracted yet — rely on attach
           el("fcActiveContainer").classList.add("hidden");
           return;
         }
-
         el("fcEmptyState").classList.add("hidden");
         el("fcActiveContainer").classList.remove("hidden");
 
@@ -2359,7 +2759,6 @@ ${docText ? docText.slice(0, 28000) : "(No text extracted yet — rely on attach
       function renderFlashcard() {
         const set = getActiveSet();
         if (!set || fcQueue.length === 0) return;
-
         const card = set.flashcards[fcQueue[fcCurrentIdx]];
         fcIsFlipped = false;
         el("flashcardEl").classList.remove("rotate-y-180");
@@ -2413,9 +2812,7 @@ ${docText ? docText.slice(0, 28000) : "(No text extracted yet — rely on attach
       }
 
       el("flashcardEl").addEventListener("click", flipFlashcard);
-      document.querySelectorAll(".fc-rate-btn").forEach(btn => {
-        btn.addEventListener("click", () => rateFlashcard(btn.dataset.rate));
-      });
+      document.querySelectorAll(".fc-rate-btn").forEach(btn => btn.addEventListener("click", () => rateFlashcard(btn.dataset.rate)));
       el("fcResetDeckBtn").addEventListener("click", () => {
         const set = getActiveSet();
         if (!set) return;
@@ -2436,11 +2833,13 @@ ${docText ? docText.slice(0, 28000) : "(No text extracted yet — rely on attach
       });
 
       // =========================================================================
-      // 10. AI REVIEWER & GLOSSARY
+      // 11. FULL-TEXT BOLDED & BULLETED STUDY GUIDE REVIEWER
       // =========================================================================
-      function renderReviewer() {
+      function renderReviewer(searchFilter = "") {
         const set = getActiveSet();
-        if (!set || (!set.summary && (!set.outline || set.outline.length === 0))) {
+        const sections = set?.reviewerSections || [];
+
+        if (!set || sections.length === 0) {
           el("revEmptyState").classList.remove("hidden");
           el("revActiveContainer").classList.add("hidden");
           return;
@@ -2448,63 +2847,70 @@ ${docText ? docText.slice(0, 28000) : "(No text extracted yet — rely on attach
 
         el("revEmptyState").classList.add("hidden");
         el("revActiveContainer").classList.remove("hidden");
-        el("revSummaryText").textContent = set.summary || "No summary available.";
 
-        const outlineList = el("revOutlineList");
-        outlineList.innerHTML = "";
-        (set.outline || []).forEach(sec => {
-          const block = document.createElement("div");
-          block.className = "bg-obsidian/70 border border-borderDark rounded-xl p-4 space-y-2";
-          block.innerHTML = `
-            <h4 class="text-sm font-bold text-accentLight">${escapeHtml(sec.heading)}</h4>
-            <ul class="list-disc list-inside space-y-1.5 text-sm text-gray-300">
-              ${(sec.points || []).map(pt => `<li>${escapeHtml(pt)}</li>`).join("")}
-            </ul>
-          `;
-          outlineList.appendChild(block);
-        });
+        const container = el("revFullTextContainer");
+        container.innerHTML = "";
+        const q = searchFilter.trim().toLowerCase();
+        let renderedCount = 0;
 
-        renderGlossary("");
-      }
+        sections.forEach(sec => {
+          const matchingBullets = (sec.bullets || []).filter(b =>
+            !q || b.toLowerCase().includes(q) || (sec.mainPoint || "").toLowerCase().includes(q)
+          );
+          if (matchingBullets.length === 0) return;
+          renderedCount++;
 
-      function renderGlossary(filter) {
-        const set = getActiveSet();
-        const grid = el("revGlossaryGrid");
-        grid.innerHTML = "";
-        if (!set) return;
-        const q = filter.trim().toLowerCase();
-        const filtered = (set.glossary || []).filter(
-          g => g.term.toLowerCase().includes(q) || g.definition.toLowerCase().includes(q)
-        );
-        if (filtered.length === 0) {
-          grid.innerHTML = `<div class="col-span-full text-xs text-gray-500 py-4 text-center">No matching terms found.</div>`;
-          return;
-        }
-        filtered.forEach(item => {
           const card = document.createElement("div");
-          card.className = "bg-obsidian/70 border border-borderDark rounded-xl p-4 space-y-1";
-          card.innerHTML = `
-            <div class="text-sm font-bold text-white">${escapeHtml(item.term)}</div>
-            <div class="text-xs text-gray-400 leading-relaxed">${escapeHtml(item.definition)}</div>
-          `;
-          grid.appendChild(card);
+          card.className = "bg-charcoal border border-borderDark rounded-2xl p-5 sm:p-6 space-y-3 shadow-lg";
+
+          // Unbulleted Main Point Heading
+          const heading = document.createElement("h3");
+          heading.className = "text-base sm:text-lg font-extrabold text-white tracking-tight border-b border-borderDark/70 pb-2";
+          heading.textContent = sec.mainPoint;
+
+          // Bulleted Original Sentences with Bolded Key Terms
+          const ul = document.createElement("ul");
+          ul.className = "list-disc pl-5 space-y-2.5 text-sm text-gray-200 leading-relaxed";
+          matchingBullets.forEach(bullet => {
+            const li = document.createElement("li");
+            li.innerHTML = formatReviewerBulletHtml(bullet);
+            // Tap to reveal on mobile when blur mode is active
+            li.querySelectorAll(".rev-key-term").forEach(span => {
+              span.addEventListener("click", () => span.classList.toggle("revealed"));
+            });
+            ul.appendChild(li);
+          });
+
+          card.appendChild(heading);
+          card.appendChild(ul);
+          container.appendChild(card);
         });
+
+        if (renderedCount === 0) {
+          container.innerHTML = `<div class="bg-charcoal border border-borderDark rounded-2xl p-8 text-center text-xs text-gray-400">No matching sentences or key terms found for "${escapeHtml(searchFilter)}".</div>`;
+        }
       }
 
-      el("glossarySearchInput").addEventListener("input", (e) => renderGlossary(e.target.value));
+      el("reviewerSearchInput").addEventListener("input", (e) => renderReviewer(e.target.value));
+      el("blurKeyTermsToggle").addEventListener("change", (e) => {
+        el("revFullTextContainer").classList.toggle("blur-active-recall", e.target.checked);
+      });
+
       el("copyReviewerBtn").addEventListener("click", () => {
         const set = getActiveSet();
-        if (!set) return;
-        let text = `# ${set.title}\n\n## Summary\n${set.summary}\n\n## Outline\n`;
-        (set.outline || []).forEach(s => {
-          text += `\n### ${s.heading}\n` + (s.points || []).map(p => `- ${p}`).join("\n") + "\n";
-        });
-        text += `\n## Key Terms Glossary\n` + (set.glossary || []).map(g => `- **${g.term}**: ${g.definition}`).join("\n");
-        copyToClipboard(text, "Reviewer copied to clipboard!");
+        if (!set || !set.reviewerSections || set.reviewerSections.length === 0) {
+          showToast("No reviewer to copy yet", "error");
+          return;
+        }
+        const text = set.reviewerSections.map(sec => {
+          const bullets = (sec.bullets || []).map(b => `- ${b}`).join("\n");
+          return `${sec.mainPoint}\n${bullets}`;
+        }).join("\n\n");
+        copyToClipboard(text, "Full-Text Reviewer copied!");
       });
 
       // =========================================================================
-      // 11. POMODORO TIMER
+      // 12. POMODORO TIMER
       // =========================================================================
       function updatePomoUI() {
         const m = String(Math.floor(pomoRemaining / 60)).padStart(2, "0");
@@ -2568,7 +2974,7 @@ ${docText ? docText.slice(0, 28000) : "(No text extracted yet — rely on attach
       });
 
       // =========================================================================
-      // 12. DELETE MODAL & EXPORT / IMPORT JSON
+      // 13. DELETE MODAL & EXPORT / IMPORT JSON
       // =========================================================================
       function openDeleteModal(id, title) {
         pendingDeleteId = id;
@@ -2576,7 +2982,6 @@ ${docText ? docText.slice(0, 28000) : "(No text extracted yet — rely on attach
         el("deleteModal").classList.remove("hidden");
         el("deleteModal").classList.add("flex");
       }
-
       function closeDeleteModal() {
         pendingDeleteId = null;
         el("deleteModal").classList.add("hidden");
@@ -2587,9 +2992,7 @@ ${docText ? docText.slice(0, 28000) : "(No text extracted yet — rely on attach
       el("confirmDeleteBtn").addEventListener("click", () => {
         if (!pendingDeleteId) return;
         studySets = studySets.filter(s => s.id !== pendingDeleteId);
-        if (activeSetId === pendingDeleteId) {
-          activeSetId = studySets.length ? studySets[0].id : null;
-        }
+        if (activeSetId === pendingDeleteId) activeSetId = studySets.length ? studySets[0].id : null;
         saveState();
         if (activeSetId) selectStudySet(activeSetId);
         else { updateActiveHeader(); initQuiz(false); initFlashcards(); renderReviewer(); resetChat(); }
@@ -2639,7 +3042,7 @@ ${docText ? docText.slice(0, 28000) : "(No text extracted yet — rely on attach
       });
 
       // =========================================================================
-      // 13. INITIALIZE
+      // 14. INITIALIZE APP
       // =========================================================================
       loadState();
       updatePomoUI();
