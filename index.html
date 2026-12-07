@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>StudyPulse AI — 3-Provider Document Study Workspace</title>
+  <title>StudyPulse AI — 4-Provider Document Study Workspace</title>
 
   <!-- Google Fonts: Inter -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -171,15 +171,15 @@
     }
   </style>
   <link rel="manifest" href="manifest.json" />
-<meta name="theme-color" content="#09090f" />
-<meta name="apple-mobile-web-app-capable" content="yes" />
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-<link rel="apple-touch-icon" href="icon-512.png" />
-<script>
-  if ('serviceWorker' in navigator) {
-    window.addEventListener('load', () => navigator.serviceWorker.register('sw.js'));
-  }
-</script>
+  <meta name="theme-color" content="#09090f" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <link rel="apple-touch-icon" href="icon-512.png" />
+  <script>
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => navigator.serviceWorker.register('sw.js'));
+    }
+  </script>
 </head>
 <body class="min-h-screen flex flex-col md:flex-row bg-obsidian text-gray-100 selection:bg-accent/30 selection:text-white">
 
@@ -222,7 +222,7 @@
         </div>
         <div>
           <h1 class="font-bold text-lg leading-tight tracking-tight">StudyPulse <span class="text-accentLight">AI</span></h1>
-          <p class="text-[11px] text-gray-400">3-Provider Study Studio</p>
+          <p class="text-[11px] text-gray-400">4-Provider Study Studio</p>
         </div>
       </div>
       <button id="closeSidebarBtn" class="md:hidden p-1.5 rounded-lg text-gray-400 hover:text-white hover:bg-obsidian" aria-label="Close sidebar">
@@ -235,13 +235,13 @@
     <!-- Scrollable Sidebar Content -->
     <div class="flex-1 overflow-y-auto p-4 space-y-4">
 
-      <!-- 1-Click 3-Provider Switcher Card -->
+      <!-- 1-Click 4-Provider Switcher Card -->
       <div class="bg-obsidian/80 border border-borderDark rounded-2xl p-3.5 space-y-3">
         <div class="flex items-center justify-between">
           <span class="text-[11px] font-semibold uppercase tracking-wider text-gray-400">AI Provider</span>
           <button id="sidebarApiBtn" class="text-[11px] font-semibold text-accentLight hover:text-white transition">API Settings</button>
         </div>
-        <div class="grid grid-cols-3 gap-1.5" id="sidebarProviderSwitcher">
+        <div class="grid grid-cols-2 gap-1.5" id="sidebarProviderSwitcher">
           <button data-provider="gemini" class="provider-switch-btn flex flex-col items-center justify-center gap-1 py-2 px-1 rounded-xl border text-[11px] font-semibold transition">
             <span class="flex items-center gap-1">
               <span class="provider-dot-gemini w-1.5 h-1.5 rounded-full bg-gray-500"></span>
@@ -258,6 +258,12 @@
             <span class="flex items-center gap-1">
               <span class="provider-dot-groq w-1.5 h-1.5 rounded-full bg-gray-500"></span>
               Groq
+            </span>
+          </button>
+          <button data-provider="cohere" class="provider-switch-btn flex flex-col items-center justify-center gap-1 py-2 px-1 rounded-xl border text-[11px] font-semibold transition">
+            <span class="flex items-center gap-1">
+              <span class="provider-dot-cohere w-1.5 h-1.5 rounded-full bg-gray-500"></span>
+              Cohere
             </span>
           </button>
         </div>
@@ -332,17 +338,20 @@
       </div>
     </div>
 
-    <!-- Sidebar Footer: Export / Import -->
-    <div class="p-4 border-t border-borderDark bg-obsidian/40 flex items-center gap-2">
-      <button id="exportJsonBtn" class="flex-1 py-2 px-3 rounded-xl bg-charcoal hover:bg-charcoalHover border border-borderDark text-xs font-medium text-gray-300 hover:text-white transition flex items-center justify-center gap-1.5">
-        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" /></svg>
-        Export
-      </button>
-      <label class="flex-1 py-2 px-3 rounded-xl bg-charcoal hover:bg-charcoalHover border border-borderDark text-xs font-medium text-gray-300 hover:text-white transition flex items-center justify-center gap-1.5 cursor-pointer">
-        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12" /></svg>
-        Import
-        <input id="importJsonInput" type="file" accept=".json" class="hidden" />
-      </label>
+    <!-- Sidebar Footer: Export / Import & Creator Credit -->
+    <div class="p-4 border-t border-borderDark bg-obsidian/40 space-y-2.5">
+      <div class="flex items-center gap-2">
+        <button id="exportJsonBtn" class="flex-1 py-2 px-3 rounded-xl bg-charcoal hover:bg-charcoalHover border border-borderDark text-xs font-medium text-gray-300 hover:text-white transition flex items-center justify-center gap-1.5">
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" /></svg>
+          Export
+        </button>
+        <label class="flex-1 py-2 px-3 rounded-xl bg-charcoal hover:bg-charcoalHover border border-borderDark text-xs font-medium text-gray-300 hover:text-white transition flex items-center justify-center gap-1.5 cursor-pointer">
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12" /></svg>
+          Import
+          <input id="importJsonInput" type="file" accept=".json" class="hidden" />
+        </label>
+      </div>
+      <p class="text-[11px] text-center text-gray-500">Created by <span class="text-highlightPurple font-semibold">Gio Lamosa</span></p>
     </div>
   </aside>
 
@@ -363,7 +372,7 @@
           </div>
 
           <!-- Top Header Quick Provider Switcher -->
-          <div class="hidden sm:flex items-center gap-1.5 bg-charcoal border border-borderDark rounded-xl p-1 shrink-0">
+          <div class="hidden sm:flex items-center gap-1 bg-charcoal border border-borderDark rounded-xl p-1 shrink-0">
             <button data-provider="gemini" class="header-provider-btn px-2.5 py-1 rounded-lg text-[11px] font-semibold transition flex items-center gap-1.5">
               <span class="provider-dot-gemini w-1.5 h-1.5 rounded-full bg-gray-500"></span>Gemini
             </button>
@@ -372,6 +381,9 @@
             </button>
             <button data-provider="groq" class="header-provider-btn px-2.5 py-1 rounded-lg text-[11px] font-semibold transition flex items-center gap-1.5">
               <span class="provider-dot-groq w-1.5 h-1.5 rounded-full bg-gray-500"></span>Groq
+            </button>
+            <button data-provider="cohere" class="header-provider-btn px-2.5 py-1 rounded-lg text-[11px] font-semibold transition flex items-center gap-1.5">
+              <span class="provider-dot-cohere w-1.5 h-1.5 rounded-full bg-gray-500"></span>Cohere
             </button>
             <button id="headerApiBtn" class="px-2 py-1 rounded-lg text-[11px] text-gray-400 hover:text-white hover:bg-obsidian transition" title="Configure API Keys">
               <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z" /><path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" /></svg>
@@ -823,17 +835,22 @@
           </div>
         </section>
 
+        <!-- Main Workspace Footer -->
+        <footer class="pt-6 pb-2 text-center text-[11px] text-gray-500">
+          StudyPulse AI · Created by <span class="text-highlightPurple font-semibold">Gio Lamosa</span>
+        </footer>
+
       </div>
     </div>
   </main>
 
-  <!-- ==================== UNIFIED 3-PROVIDER API SETTINGS MODAL ==================== -->
+  <!-- ==================== UNIFIED 4-PROVIDER API SETTINGS MODAL ==================== -->
   <div id="apiSettingsModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 backdrop-blur-sm p-4">
     <div class="bg-charcoal border border-borderDark rounded-2xl max-w-xl w-full max-h-[90vh] flex flex-col shadow-2xl animate-fade-in overflow-hidden">
       <!-- Modal Header -->
       <div class="px-6 py-4 border-b border-borderDark flex items-center justify-between bg-obsidian/50 shrink-0">
         <div>
-          <h3 class="text-base font-bold text-white">3-Provider AI Settings</h3>
+          <h3 class="text-base font-bold text-white">4-Provider AI Settings</h3>
           <p class="text-xs text-gray-400 mt-0.5">Keys are saved privately in your browser's <code class="text-highlightPurple">localStorage</code> — never uploaded to GitHub.</p>
         </div>
         <button id="closeApiModalBtn" class="p-1.5 rounded-lg text-gray-400 hover:text-white hover:bg-obsidian">
@@ -938,7 +955,38 @@
           <div id="testResult-groq" class="hidden text-[11px] rounded-lg p-2.5 border"></div>
         </div>
 
-        <!-- 4. OPTIONAL CLOUDFLARE WORKER PROXY -->
+        <!-- 4. COHERE -->
+        <div class="bg-obsidian/70 border border-borderDark rounded-2xl p-4 space-y-3">
+          <div class="flex items-center justify-between">
+            <div class="flex items-center gap-2">
+              <span class="provider-dot-cohere w-2.5 h-2.5 rounded-full bg-gray-500"></span>
+              <h4 class="text-sm font-bold text-white">4. Cohere</h4>
+              <span class="text-[10px] px-2 py-0.5 rounded-full bg-sky-500/15 text-sky-300 border border-sky-500/30">Free Trial Key · Text & Vision</span>
+            </div>
+            <button type="button" data-test-provider="cohere" class="test-provider-btn text-xs px-3 py-1 rounded-lg bg-charcoal hover:bg-charcoalHover border border-borderDark text-accentLight hover:text-white font-semibold transition">Test</button>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
+              <label class="block text-[11px] font-semibold text-gray-400 mb-1">API Key (dashboard.cohere.com)</label>
+              <input id="cohereKeyInput" type="password" placeholder="Paste Cohere Trial key..." autocomplete="off" class="w-full rounded-xl bg-charcoal border border-borderDark focus:border-accent px-3 py-2 text-xs text-white placeholder-gray-500 outline-none font-mono" />
+            </div>
+            <div>
+              <label class="block text-[11px] font-semibold text-gray-400 mb-1">Model</label>
+              <select id="cohereModelSelect" class="w-full rounded-xl bg-charcoal border border-borderDark focus:border-accent px-3 py-2 text-xs text-white outline-none">
+                <option value="command-a-plus-05-2026">command-a-plus-05-2026 (Default · Text & Vision)</option>
+                <option value="command-a-03-2025">command-a-03-2025 (256K Context)</option>
+                <option value="command-a-vision-07-2025">command-a-vision-07-2025 (Vision / OCR)</option>
+                <option value="command-a-reasoning-08-2025">command-a-reasoning-08-2025 (Reasoning)</option>
+                <option value="command-r7b-12-2024">command-r7b-12-2024 (Fast / Lightweight)</option>
+                <option value="custom">Custom Model ID...</option>
+              </select>
+              <input id="cohereCustomModelInput" type="text" placeholder="Custom Cohere model ID" class="hidden mt-1.5 w-full rounded-xl bg-charcoal border border-borderDark focus:border-accent px-3 py-1.5 text-xs text-white outline-none font-mono" />
+            </div>
+          </div>
+          <div id="testResult-cohere" class="hidden text-[11px] rounded-lg p-2.5 border"></div>
+        </div>
+
+        <!-- 5. OPTIONAL CLOUDFLARE WORKER PROXY -->
         <div class="bg-obsidian/70 border border-borderDark rounded-2xl p-4 space-y-3">
           <div>
             <h4 class="text-sm font-bold text-white">Optional: Cloudflare Worker Proxy</h4>
@@ -1001,6 +1049,7 @@
         gemini: "",
         openrouter: "",
         groq: "",
+        cohere: "",
         proxyUrl: "",
         proxyPin: ""
       };
@@ -1017,8 +1066,8 @@
       const CONFIG_KEY = "studypulse_provider_config_v3";
       const STREAK_KEY = "studypulse_streak_v3";
 
-      const PROVIDER_ORDER = ["gemini", "openrouter", "groq"];
-      const PROVIDER_LABELS = { gemini: "Gemini", openrouter: "OpenRouter", groq: "Groq" };
+      const PROVIDER_ORDER = ["gemini", "openrouter", "groq", "cohere"];
+      const PROVIDER_LABELS = { gemini: "Gemini", openrouter: "OpenRouter", groq: "Groq", cohere: "Cohere" };
 
       const DEFAULT_CONFIG = {
         activeProvider: "gemini",
@@ -1028,7 +1077,8 @@
           gemini: "gemini-3.8-flash",
           openrouter: "openrouter/free",
           groq: "openai/gpt-oss-120b",
-          groqVision: "qwen/qwen3.8-27b"
+          groqVision: "qwen/qwen3.8-27b",
+          cohere: "command-a-plus-05-2026"
         }
       };
 
@@ -1287,18 +1337,19 @@ The Encoding Specificity Principle states that retrieval is most effective when 
       }
 
       // =========================================================================
-      // 3. 3-PROVIDER AI ENGINE (GEMINI + OPENROUTER + GROQ) + AUTO-FALLBACK
+      // 3. 4-PROVIDER AI ENGINE (GEMINI + OPENROUTER + GROQ + COHERE) + AUTO-FALLBACK
       // =========================================================================
       function loadConfig() {
         try {
           const saved = JSON.parse(localStorage.getItem(CONFIG_KEY) || "{}");
           appConfig = {
-            activeProvider: saved.activeProvider || DEFAULT_CONFIG.activeProvider,
+            activeProvider: PROVIDER_ORDER.includes(saved.activeProvider) ? saved.activeProvider : DEFAULT_CONFIG.activeProvider,
             autoFallback: typeof saved.autoFallback === "boolean" ? saved.autoFallback : true,
             keys: {
               gemini: saved.keys?.gemini || DEFAULT_KEYS.gemini || "",
               openrouter: saved.keys?.openrouter || DEFAULT_KEYS.openrouter || "",
               groq: saved.keys?.groq || DEFAULT_KEYS.groq || "",
+              cohere: saved.keys?.cohere || DEFAULT_KEYS.cohere || "",
               proxyUrl: saved.keys?.proxyUrl || DEFAULT_KEYS.proxyUrl || "",
               proxyPin: saved.keys?.proxyPin || DEFAULT_KEYS.proxyPin || ""
             },
@@ -1306,7 +1357,8 @@ The Encoding Specificity Principle states that retrieval is most effective when 
               gemini: saved.models?.gemini || DEFAULT_CONFIG.models.gemini,
               openrouter: saved.models?.openrouter || DEFAULT_CONFIG.models.openrouter,
               groq: saved.models?.groq || DEFAULT_CONFIG.models.groq,
-              groqVision: saved.models?.groqVision || DEFAULT_CONFIG.models.groqVision
+              groqVision: saved.models?.groqVision || DEFAULT_CONFIG.models.groqVision,
+              cohere: saved.models?.cohere || DEFAULT_CONFIG.models.cohere
             }
           };
         } catch {
@@ -1384,7 +1436,7 @@ The Encoding Specificity Principle states that retrieval is most effective when 
       });
 
       /**
-       * Unified request dispatcher for Gemini, OpenRouter, and Groq (direct or via Cloudflare Worker proxy).
+       * Unified request dispatcher for Gemini, OpenRouter, Groq, and Cohere (direct or via Cloudflare Worker proxy).
        * options: { systemPrompt, messages: [{role, text, images: [{mimeType, base64}]}], expectJson, jsonSchema, isVision, maxTokens, isTest }
        */
       async function callSingleProvider(provider, options, overrideConfig = null) {
@@ -1435,12 +1487,15 @@ The Encoding Specificity Principle states that retrieval is most effective when 
             if (options.jsonSchema) body.generationConfig.responseSchema = options.jsonSchema;
           }
         } else {
-          // OpenAI-compatible format for OpenRouter & Groq
+          // OpenAI-compatible format for OpenRouter, Groq & Cohere
           if (provider === "openrouter") {
             url = proxyUrl ? `${proxyUrl}/openrouter` : "https://openrouter.ai/api/v1/chat/completions";
             if (key) headers["Authorization"] = `Bearer ${key}`;
-            headers["HTTP-Referer"] = window.location.origin || "https://giolamosa.github.io/Study_Tool/";
+            headers["HTTP-Referer"] = window.location.origin || "https://giolamosa.github.io/Study-Tool/";
             headers["X-Title"] = "StudyPulse AI";
+          } else if (provider === "cohere") {
+            url = proxyUrl ? `${proxyUrl}/cohere` : "https://api.cohere.ai/compatibility/v1/chat/completions";
+            if (key) headers["Authorization"] = `Bearer ${key}`;
           } else {
             url = proxyUrl ? `${proxyUrl}/groq` : "https://api.groq.com/openai/v1/chat/completions";
             if (key) headers["Authorization"] = `Bearer ${key}`;
@@ -1468,10 +1523,16 @@ The Encoding Specificity Principle states that retrieval is most effective when 
             }
           });
 
+          const defaultMaxTokens = provider === "groq"
+            ? 4096
+            : provider === "cohere"
+              ? (/command-r/i.test(model) ? 4096 : 8192)
+              : 16384;
+
           body = {
             model,
             messages: oaiMessages,
-            max_tokens: options.maxTokens || (provider === "groq" ? 4096 : 16384)
+            max_tokens: options.maxTokens || defaultMaxTokens
           };
           if (provider === "groq" && options.isTest && /^openai\/gpt-oss-/i.test(model)) {
             body.reasoning_effort = "low";
@@ -1501,7 +1562,7 @@ The Encoding Specificity Principle states that retrieval is most effective when 
           let detail = "";
           try {
             const j = await response.json();
-            detail = j?.error?.message || JSON.stringify(j);
+            detail = j?.error?.message || j?.message || JSON.stringify(j);
           } catch {
             detail = await response.text();
           }
@@ -1543,7 +1604,7 @@ The Encoding Specificity Principle states that retrieval is most effective when 
           const configured = PROVIDER_ORDER.filter(p => isProviderConfigured(p));
           if (configured.length === 0) {
             openApiModal();
-            throw new Error("Please configure at least one API key (Gemini, OpenRouter, or Groq) in API Settings.");
+            throw new Error("Please configure at least one API key (Gemini, OpenRouter, Groq, or Cohere) in API Settings.");
           }
           if (appConfig.autoFallback) {
             queue = configured;
@@ -1611,6 +1672,7 @@ The Encoding Specificity Principle states that retrieval is most effective when 
         el("geminiKeyInput").value = appConfig.keys.gemini;
         el("openrouterKeyInput").value = appConfig.keys.openrouter;
         el("groqKeyInput").value = appConfig.keys.groq;
+        el("cohereKeyInput").value = appConfig.keys.cohere;
         el("proxyUrlInput").value = appConfig.keys.proxyUrl;
         el("proxyPinInput").value = appConfig.keys.proxyPin;
 
@@ -1622,6 +1684,9 @@ The Encoding Specificity Principle states that retrieval is most effective when 
         ]);
         setSelectWithCustom("groqModelSelect", "groqCustomModelInput", appConfig.models.groq, [
           "openai/gpt-oss-120b", "openai/gpt-oss-20b"
+        ]);
+        setSelectWithCustom("cohereModelSelect", "cohereCustomModelInput", appConfig.models.cohere, [
+          "command-a-plus-05-2026", "command-a-03-2025", "command-a-vision-07-2025", "command-a-reasoning-08-2025", "command-r7b-12-2024"
         ]);
         el("groqVisionModelSelect").value = appConfig.models.groqVision || "qwen/qwen3.8-27b";
 
@@ -1640,7 +1705,7 @@ The Encoding Specificity Principle states that retrieval is most effective when 
       el("headerApiBtn").addEventListener("click", openApiModal);
       el("closeApiModalBtn").addEventListener("click", closeApiModal);
 
-      ["gemini", "openrouter", "groq"].forEach(p => {
+      ["gemini", "openrouter", "groq", "cohere"].forEach(p => {
         el(`${p}ModelSelect`).addEventListener("change", (e) => {
           el(`${p}CustomModelInput`).classList.toggle("hidden", e.target.value !== "custom");
         });
@@ -1649,7 +1714,7 @@ The Encoding Specificity Principle states that retrieval is most effective when 
       let keysVisible = false;
       el("toggleShowAllKeysBtn").addEventListener("click", () => {
         keysVisible = !keysVisible;
-        ["geminiKeyInput", "openrouterKeyInput", "groqKeyInput", "proxyPinInput"].forEach(id => {
+        ["geminiKeyInput", "openrouterKeyInput", "groqKeyInput", "cohereKeyInput", "proxyPinInput"].forEach(id => {
           el(id).type = keysVisible ? "text" : "password";
         });
         el("toggleShowAllKeysBtn").textContent = keysVisible ? "Hide Keys" : "Show Keys";
@@ -1663,6 +1728,7 @@ The Encoding Specificity Principle states that retrieval is most effective when 
             gemini: el("geminiKeyInput").value.trim(),
             openrouter: el("openrouterKeyInput").value.trim(),
             groq: el("groqKeyInput").value.trim(),
+            cohere: el("cohereKeyInput").value.trim(),
             proxyUrl: el("proxyUrlInput").value.trim(),
             proxyPin: el("proxyPinInput").value.trim()
           },
@@ -1670,7 +1736,8 @@ The Encoding Specificity Principle states that retrieval is most effective when 
             gemini: getSelectWithCustom("geminiModelSelect", "geminiCustomModelInput", "gemini-3.8-flash"),
             openrouter: getSelectWithCustom("openrouterModelSelect", "openrouterCustomModelInput", "openrouter/free"),
             groq: getSelectWithCustom("groqModelSelect", "groqCustomModelInput", "openai/gpt-oss-120b"),
-            groqVision: el("groqVisionModelSelect").value || "qwen/qwen3.8-27b"
+            groqVision: el("groqVisionModelSelect").value || "qwen/qwen3.8-27b",
+            cohere: getSelectWithCustom("cohereModelSelect", "cohereCustomModelInput", "command-a-plus-05-2026")
           }
         };
       }
@@ -1679,11 +1746,11 @@ The Encoding Specificity Principle states that retrieval is most effective when 
         appConfig = readModalConfig();
         saveConfig();
         closeApiModal();
-        showToast("3-Provider API settings saved locally!", "success");
+        showToast("4-Provider API settings saved locally!", "success");
       });
 
       el("clearAllKeysBtn").addEventListener("click", () => {
-        ["geminiKeyInput", "openrouterKeyInput", "groqKeyInput", "proxyUrlInput", "proxyPinInput"].forEach(id => (el(id).value = ""));
+        ["geminiKeyInput", "openrouterKeyInput", "groqKeyInput", "cohereKeyInput", "proxyUrlInput", "proxyPinInput"].forEach(id => (el(id).value = ""));
         appConfig.keys = { ...DEFAULT_KEYS };
         saveConfig();
         showToast("All API keys cleared from browser");
@@ -1967,7 +2034,6 @@ The Encoding Specificity Principle states that retrieval is most effective when 
           const doc = parser.parseFromString(xmlStr, "application/xml");
 
           const lines = [];
-          // Extract tables cleanly first
           const tables = doc.getElementsByTagNameNS("*", "tbl");
           const tableParagraphs = new Set();
           for (const tbl of tables) {
@@ -1991,7 +2057,6 @@ The Encoding Specificity Principle states that retrieval is most effective when 
             }
           }
 
-          // Extract non-table paragraphs
           const paragraphs = doc.getElementsByTagNameNS("*", "p");
           for (const p of paragraphs) {
             if (tableParagraphs.has(p)) continue;
@@ -2001,7 +2066,6 @@ The Encoding Specificity Principle states that retrieval is most effective when 
             if (pt.trim()) lines.push(pt.trim());
           }
 
-          // Extract matching Speaker Notes if present
           let notesText = "";
           const notePath = `ppt/notesSlides/notesSlide${slideNum}.xml`;
           if (zip.files[notePath]) {
@@ -2023,7 +2087,6 @@ The Encoding Specificity Principle states that retrieval is most effective when 
           }
         }
 
-        // Extract embedded images from ppt/media/*
         const images = [];
         const mediaPaths = Object.keys(zip.files)
           .filter(p => p.startsWith("ppt/media/") && /\.(png|jpe?g|webp|gif|bmp)$/i.test(p))
@@ -2311,7 +2374,7 @@ The Encoding Specificity Principle states that retrieval is most effective when 
         });
       }
 
-      // AI Vision OCR Scanner (Smart Pacing: 1-2 images/call for Groq, 4 for Gemini/OpenRouter)
+      // AI Vision OCR Scanner (Smart Pacing: 2 images/call for Groq, 4 for Gemini/OpenRouter/Cohere)
       async function runImageOCR(targetImages = null) {
         const toScan = targetImages || extractedImages.filter(i => i.selected && !i.ocrDone);
         const finalBatch = toScan.length > 0 ? toScan : extractedImages.filter(i => i.selected);
@@ -2346,7 +2409,6 @@ The Encoding Specificity Principle states that retrieval is most effective when 
             }
             chunk.forEach((img) => (img.ocrDone = true));
 
-            // Cooldown for Groq 8,000 TPM safety
             if (appConfig.activeProvider === "groq" && i + batchSize < finalBatch.length) {
               await new Promise(r => setTimeout(r, 2500));
             }
@@ -2540,14 +2602,12 @@ ${docText ? docText.slice(0, 28000) : "(No text extracted yet — rely on attach
         const isGroq = appConfig.activeProvider === "groq";
         const batchSizes = [];
         if (isGroq) {
-          // Smart pacing for Groq 8,000 TPM cap: 10 items per batch
           let rem = totalCount;
           while (rem > 0) {
             batchSizes.push(Math.min(10, rem));
             rem -= 10;
           }
         } else if (totalCount > 25) {
-          // 2 clean batches for Gemini / OpenRouter up to 50 items
           const first = Math.ceil(totalCount / 2);
           batchSizes.push(first, totalCount - first);
         } else {
@@ -3257,18 +3317,15 @@ ${docText.slice(0, 26000)}`;
           const card = document.createElement("div");
           card.className = "bg-charcoal border border-borderDark rounded-2xl p-5 sm:p-6 space-y-3 shadow-lg";
 
-          // Unbulleted Main Point Heading
           const heading = document.createElement("h3");
           heading.className = "text-base sm:text-lg font-extrabold text-white tracking-tight border-b border-borderDark/70 pb-2";
           heading.textContent = sec.mainPoint;
 
-          // Bulleted Original Sentences with Bolded Key Terms
           const ul = document.createElement("ul");
           ul.className = "list-disc pl-5 space-y-2.5 text-sm text-gray-200 leading-relaxed";
           matchingBullets.forEach(bullet => {
             const li = document.createElement("li");
             li.innerHTML = formatReviewerBulletHtml(bullet);
-            // Tap to reveal on mobile when blur mode is active
             li.querySelectorAll(".rev-key-term").forEach(span => {
               span.addEventListener("click", () => span.classList.toggle("revealed"));
             });
