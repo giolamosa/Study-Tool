@@ -1,4 +1,4 @@
-const CACHE_NAME = 'studypulse-v2';
+const CACHE_NAME = 'studypulse-v3';
 const CORE_ASSETS = [
   './',
   './index.html',
@@ -11,6 +11,7 @@ const AI_HOSTS = [
   'generativelanguage.googleapis.com',
   'openrouter.ai',
   'api.groq.com',
+  'api.cohere.ai',
   'workers.dev'
 ];
 
@@ -36,7 +37,6 @@ self.addEventListener('fetch', (event) => {
   const url = new URL(event.request.url);
   if (AI_HOSTS.some((host) => url.hostname.includes(host))) return;
 
-  // App navigation: try network first for updates, fall back to cached index.html offline
   if (event.request.mode === 'navigate') {
     event.respondWith(
       fetch(event.request)
@@ -50,7 +50,6 @@ self.addEventListener('fetch', (event) => {
     return;
   }
 
-  // Static assets & CDN libraries: serve from cache first, update in background
   event.respondWith(
     caches.match(event.request).then((cached) => {
       const networkFetch = fetch(event.request)
